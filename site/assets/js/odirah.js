@@ -31,13 +31,15 @@
       '<button type="button" class="add" data-add="'+a.id+'">Add to bag</button></article>';
   }
   function kitTile(){
-    return '<article class="panel tile span2" data-type="kit">'+
-      '<div class="tile-top"><span class="label">I–VI</span></div>'+
-      '<a class="arch" href="'+B+'discovery-kit.html" aria-label="Discovery Kit"><img src="'+B+'assets/img/discovery-kit-800.webp" width="800" height="600" loading="lazy" decoding="async" alt="The Discovery Kit box with six vials."></a>'+
-      '<div class="tile-name"><h3 style="font-family:var(--f-serif);font-weight:500;font-size:clamp(1.8rem,1.4rem + 1vw,2.4rem)"><a href="'+B+'discovery-kit.html" style="text-decoration:none">Discovery Kit</a></h3><span class="vol">6 × 7/10 ml</span></div>'+
-      '<p class="arch-name label">All six archetypes</p>'+
-      '<p class="story">Meet all six before you choose a full size.</p>'+
-      '<button type="button" class="add" data-add="kit">Add to bag</button></article>';
+    return '<article class="panel tile span2 kit-tile" data-type="kit">'+
+      '<a class="kit-photo" href="'+B+'discovery-kit.html" aria-label="Discovery Kit"><img src="'+B+'assets/img/discovery-kit-1600.webp" srcset="'+B+'assets/img/discovery-kit-800.webp 800w, '+B+'assets/img/discovery-kit-1600.webp 1600w" sizes="(max-width:600px) 84vw, (max-width:1060px) 50vw, 28vw" width="1600" height="1200" loading="lazy" decoding="async" alt="The Discovery Kit: an open brown linen box holding six vials with stone caps."></a>'+
+      '<div class="kit-copy">'+
+        '<div class="tile-top"><span class="label">I–VI</span></div>'+
+        '<div><h3 class="kit-name"><a href="'+B+'discovery-kit.html" style="text-decoration:none">Discovery Kit</a></h3>'+
+        '<p class="arch-name label">All six archetypes · 6 × 7/10 ml</p>'+
+        '<p class="story">Meet all six before you choose a full size.</p>'+
+        '<button type="button" class="add" data-add="kit">Add to bag</button></div>'+
+      '</div></article>';
   }
   $$('[data-tiles]').forEach(function(el){
     var ex=el.getAttribute('data-exclude'), sizes=el.getAttribute('data-sizes');
