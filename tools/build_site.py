@@ -167,6 +167,12 @@ def page(path, title, description, body, current=None, has_hero=False, extra_end
     return out
 
 
+def wide(base, name, alt, lazy=True):
+    lazy_attr = ' loading="lazy"' if lazy else ''
+    return (f'<img src="{base}assets/img/{name}-1200.webp" srcset="{base}assets/img/{name}-1200.webp 1200w, {base}assets/img/{name}-2000.webp 2000w" '
+            f'sizes="(max-width:860px) 100vw, 66vw" width="2000" height="1333"{lazy_attr} decoding="async" alt="{e(alt)}">')
+
+
 KIT_SPLIT = """
   <section class="mosaic split rev" aria-labelledby="kit-title">
     <div class="panel text-panel kit-panel">
@@ -186,7 +192,7 @@ KIT_SPLIT = """
         </div>
       </div>
     </div>
-    <figure class="panel media wide" style="margin:0"><img src="{B}assets/img/discovery-kit-1600.webp" srcset="{B}assets/img/discovery-kit-800.webp 800w, {B}assets/img/discovery-kit-1600.webp 1600w" sizes="(max-width:860px) 100vw, 66vw" width="1600" height="1200" loading="lazy" decoding="async" alt="The Discovery Kit: an open brown linen box holding six slim glass vials of amber fragrance with stone caps."></figure>
+    <figure class="panel media wide" style="margin:0">{KIT_IMG}</figure>
   </section>"""
 
 
@@ -220,12 +226,12 @@ def build_collection():
       </div>
       <ul class="index-list">{idx}</ul>
     </div>
-    <figure class="panel media" style="margin:0">{img("{B}", "mirror-monolith", "A woman in white stands before a tall mirror in a red rock desert, her reflection looking back.", "(max-width:860px) 100vw, 66vw", lazy=False)}</figure>
+    <figure class="panel media" style="margin:0">{wide("{B}", "six-mirrors", "A woman in white walks between six mirrors in a red rock desert, a different reflection in each.", lazy=False)}</figure>
   </section>
 """
     for i, a in enumerate(ARCH):
         rev = i % 2 == 1
-        media = f'<figure class="panel media tall" style="margin:0">{img("{B}", a["id"], "Painterly illustration for " + a["name"] + ": " + a["world"], "(max-width:860px) 100vw, 66vw")}</figure>'
+        media = f'<figure class="panel media tall" style="margin:0">{wide("{B}", a["id"] + "-wide", "Painterly illustration for " + a["name"] + ": " + a["world"])}</figure>'
         text = f"""<div class="panel text-panel" style="--tone:{a['tone']}">
       <span class="label corner">{a['n']}</span>
       <div class="reveal">
@@ -243,7 +249,7 @@ def build_collection():
   <section class="mosaic split chapter{' rev' if rev else ''}" id="{a['id']}" aria-label="{e(a['name'])}, {a['arch']}" style="scroll-margin-top:90px">
     {text + media if rev else media + text}
   </section>"""
-    body += KIT_SPLIT
+    body += KIT_SPLIT.replace("{KIT_IMG}", wide("{B}", "kit-fan", "The six Discovery Kit vials laid out in a fan on sand-coloured linen."))
     page("collection.html", "The Archetypes: HER · ODIRAH",
          "Six fragrances, six feminine archetypes: The Maiden, The Lover, The Seductress, The Wanderer, The Queen and The Healer.",
          body, current="collection.html")
@@ -253,8 +259,9 @@ def build_fragrance(a):
     others = a["id"]
     photo = ('<figure class="panel" style="margin:0">' + img("{B}", "bottle-on-stone", "The Stars & Whisper bottle: amber eau de parfum with a round stone stopper, resting on a rock in warm light.", "(max-width:960px) 50vw, 33vw", lazy=False) + '</figure>')
     art = (f'<figure class="panel art" style="margin:0"><img src="{{B}}assets/img/packaging/bottle-{a["id"]}.webp" width="560" height="960" decoding="async" alt="The {e(a["name"])} bottle: its name in gold script above the ODIRAH wordmark."><figcaption class="label">The bottle</figcaption></figure>')
-    illus = ('<figure class="panel" style="margin:0">' + img("{B}", a["id"], "Painterly illustration for " + a["name"] + ": " + a["world"], "(max-width:960px) 50vw, 33vw", lazy=False) + '</figure>')
-    texture = ('<figure class="panel{wide}" style="margin:0"><img src="{B}assets/img/terracotta-velvet-1600.webp" width="1000" height="1500" loading="lazy" decoding="async" alt="Close-up of terracotta velvet, one of the ODIRAH textures."></figure>')
+    illus = ('<figure class="panel" style="margin:0">' + img("{B}", "product-" + a["id"], "The " + a["name"] + " bottle, its name in gold on the glass, styled in its world: " + a["world"], "(max-width:960px) 50vw, 33vw", lazy=False) + '</figure>')
+    tex_name, tex_w, tex_h, tex_alt = [("terracotta-velvet-1600", 1000, 1500, "Terracotta"), ("copper-veil-1000", 1000, 500, "Copper Veil"), ("engraved-bronze-1000", 1000, 1250, "Engraved Bronze")][ARCH.index(a) % 3]
+    texture = ('<figure class="panel{wide}" style="margin:0"><img src="{B}assets/img/' + tex_name + '.webp" width="' + str(tex_w) + '" height="' + str(tex_h) + '" loading="lazy" decoding="async" alt="' + tex_alt + ', one of the ODIRAH textures."></figure>')
     sleeve = ('<figure class="panel art" style="margin:0"><img src="{B}assets/img/packaging/sleeve-velvet-and-poise-print.webp" width="338" height="1140" loading="lazy" decoding="async" alt="The Velvet & Poise box sleeve, printed with the palace illustration and the ODIRAH wordmark."><figcaption class="label">The box</figcaption></figure>')
     if a["id"] == "stars-and-whisper":
         gallery = photo + illus + art + texture.replace("{wide}", "")
@@ -288,7 +295,7 @@ def build_fragrance(a):
   </section>
 
   <section class="mosaic split" aria-labelledby="world-title">
-    <figure class="panel media" style="margin:0">{img("{B}", a["id"], a["world"], "(max-width:860px) 100vw, 66vw")}</figure>
+    <figure class="panel media" style="margin:0">{wide("{B}", a["id"] + "-wide", "Painterly illustration: " + a["world"])}</figure>
     <div class="panel story-panel">
       <h2 id="world-title" class="reveal">Her world</h2>
       <p class="dense reveal">{e(a['text'])} {e(a['world'])}</p>
@@ -367,7 +374,7 @@ def build_kit():
         <details><summary>Does the kit count towards a full size?</summary><p>To be confirmed by the house before launch.</p></details>
       </div>
     </div>
-    <figure class="panel media wide" style="margin:0">{img("{B}", "bottle-on-stone", "The full-size ODIRAH bottle on sandstone.", "(max-width:860px) 100vw, 66vw")}</figure>
+    <figure class="panel media wide" style="margin:0">{wide("{B}", "stopper", "Close-up of the round stone stopper and gold collar of the full-size ODIRAH bottle.")}</figure>
   </section>
 """
     sticky = f"""<div class="sticky-buy" data-sticky-buy><span class="label">Discovery Kit</span><button type="button" class="btn btn--dark" data-add="kit">Add to bag</button></div>"""
@@ -392,7 +399,7 @@ def build_shop():
     </div>
   </section>
   <section class="mosaic tiles four" aria-label="All products" data-tiles data-with-kit data-variant="bottle" data-sizes="(max-width:600px) 60vw, (max-width:1060px) 30vw, 16vw"></section>
-""" + KIT_SPLIT
+""" + KIT_SPLIT.replace("{KIT_IMG}", wide("{B}", "kit-hand", "A hand holding one Discovery Kit vial above the open box."))
     page("shop.html", "Shop · ODIRAH", "Shop all six fragrances from The Archetypes: HER and the Discovery Kit.",
          body, current="shop.html")
 
@@ -412,7 +419,7 @@ def build_house():
     lines_html = "".join(f'<span class="reveal">{e(l)}</span>' for l in lines)
     body = f"""
   <section class="mosaic split" aria-labelledby="house-title">
-    <figure class="panel media tall" style="margin:0">{img("{B}", "mirror-monolith", "A woman in white stands before a tall mirror in a red rock desert, her reflection looking back.", "(max-width:860px) 100vw, 66vw", lazy=False)}</figure>
+    <figure class="panel media tall" style="margin:0">{wide("{B}", "mirror-wide", "A woman in white stands before a tall mirror in a red rock desert, her reflection looking back.", lazy=False)}</figure>
     <div class="panel text-panel">
       <h1 id="house-title" style="font-size:clamp(2.8rem,1.8rem + 3.4vw,5rem)">A mirror of the self</h1>
       <div class="reveal" style="display:grid;gap:22px">
@@ -436,7 +443,7 @@ def build_house():
   </section>
 
   <section class="mosaic split" aria-label="Tagline">
-    <figure class="panel media" style="margin:0"><img src="{{B}}assets/img/hero-desert-1280.webp" srcset="{{B}}assets/img/hero-desert-1280.webp 1280w, {{B}}assets/img/hero-desert-2400.webp 2400w" sizes="(max-width:860px) 100vw, 66vw" width="2400" height="1357" loading="lazy" decoding="async" alt="A woman wrapped in sand-coloured silk on a dune at dusk."></figure>
+    <figure class="panel media" style="margin:0">{wide("{B}", "campaign-dune", "A woman in a long linen gown walks away across a dune at dusk, a silk scarf trailing in the wind.")}</figure>
     <div class="panel tag-panel">
       <p class="big reveal">Intimately you<sup>TM</sup></p>
       <p class="sub reveal">“Intimately you” expresses the personal relationship between fragrance and identity: a promise to bring you closer to the many parts of yourself.</p>
