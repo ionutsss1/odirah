@@ -324,7 +324,7 @@ def build_fragrance(a):
 
 def build_kit():
     vials = "".join(f"""<article class="panel tile">
-      <a class="shot" href="{{B}}fragrances/{a['id']}.html" aria-label="{e(a['name'])}">{img("{B}", "product-" + a["id"], "The " + a["name"] + " bottle.", "(max-width:600px) 84vw, 33vw")}</a>
+      <a class="shot pack" href="{{B}}fragrances/{a['id']}.html" aria-label="{e(a['name'])}"><img src="{{B}}assets/img/bottles/{a['id']}.webp" width="478" height="665" loading="lazy" decoding="async" alt="The {e(a['name'])} bottle."></a>
       <div class="tile-body"><div class="tile-top"><span class="label">{a['n']}</span></div>
       <div class="tile-name"><h3><a href="{{B}}fragrances/{a['id']}.html" style="text-decoration:none">{e(a['name'])}</a></h3><span class="vol">7/10 ml</span></div>
       <p class="arch-name label">{a['arch']}</p>

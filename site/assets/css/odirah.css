@@ -423,3 +423,11 @@ main > .mosaic:first-child{padding-top:var(--gap)}
 /* closing trio: photo stretches to the row height instead of a fixed shape */
 @media (min-width:961px){.trio .media{aspect-ratio:auto;min-height:clamp(480px,42vw,760px)}}
 @media (min-width:601px) and (max-width:960px){.trio .media{aspect-ratio:auto;min-height:480px}}
+
+/* product cards: cut-out packshot on the panel, every bottle in the same position */
+.tile .shot.pack{display:flex;align-items:flex-end;justify-content:center;background:var(--tile);padding:clamp(24px,3vw,48px) 0 0}
+.tile .shot.pack img{width:auto;height:88%;max-width:70%;object-fit:contain;filter:drop-shadow(0 26px 22px rgba(48,30,21,.22))}
+.tile:hover .shot.pack img{transform:translateY(-6px)}
+.tile .shot.pack{position:relative}
+.tile .shot.pack img{filter:none;position:relative;z-index:1}
+.tile .shot.pack::after{content:"";position:absolute;left:50%;bottom:2%;width:52%;height:6%;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(48,30,21,.28),rgba(48,30,21,0));z-index:0}

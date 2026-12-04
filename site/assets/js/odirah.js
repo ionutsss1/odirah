@@ -20,7 +20,7 @@
 
   /* ---------- product tiles ---------- */
   function tile(a,sizes,variant){
-    var media = '<a class="shot" href="'+B+'fragrances/'+a.id+'.html" aria-label="'+esc(a.name)+', '+a.arch+'"><img src="'+B+'assets/img/product-'+a.id+'-640.webp" srcset="'+B+'assets/img/product-'+a.id+'-640.webp 640w, '+B+'assets/img/product-'+a.id+'-1200.webp 1200w" sizes="'+(sizes||'(max-width:600px) 84vw, (max-width:1060px) 50vw, 33vw')+'" width="1200" height="1500" loading="lazy" decoding="async" alt="The '+esc(a.name)+' bottle, its name in gold on the glass."></a>';
+    var media = '<a class="shot pack" href="'+B+'fragrances/'+a.id+'.html" aria-label="'+esc(a.name)+', '+a.arch+'"><img src="'+B+'assets/img/bottles/'+a.id+'.webp" width="478" height="665" loading="lazy" decoding="async" alt="The '+esc(a.name)+' bottle, its name in gold on the glass."></a>';
     return '<article class="panel tile" data-type="fragrance">'+
       media+'<div class="tile-body"><div class="tile-top"><span class="label">'+a.n+'</span></div>'+
       '<div class="tile-name"><h3><a href="'+B+'fragrances/'+a.id+'.html" style="text-decoration:none">'+esc(a.name)+'</a></h3><span class="vol">100 ml</span></div>'+
