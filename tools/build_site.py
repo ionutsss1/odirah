@@ -260,7 +260,7 @@ def build_collection():
 def build_fragrance(a):
     others = a["id"]
     photo = ('<figure class="panel" style="margin:0">' + img("{B}", "bottle-on-stone", "The Stars & Whisper bottle: amber eau de parfum with a round stone stopper, resting on a rock in warm light.", "(max-width:960px) 50vw, 33vw", lazy=False) + '</figure>')
-    art = (f'<figure class="panel art" style="margin:0"><img src="{{B}}assets/img/packaging/bottle-{a["id"]}.webp" width="560" height="960" decoding="async" alt="The {e(a["name"])} bottle: its name in gold script above the ODIRAH wordmark."><figcaption class="label">The bottle</figcaption></figure>')
+    art = (f'<figure class="panel art pack-art" style="margin:0"><img src="{{B}}assets/img/bottles/{a["id"]}.webp" width="478" height="665" decoding="async" alt="The {e(a["name"])} bottle, its name in gold on the glass."></figure>')
     illus = ('<figure class="panel" style="margin:0">' + img("{B}", "product-" + a["id"], "The " + a["name"] + " bottle, its name in gold on the glass, styled in its world: " + a["world"], "(max-width:960px) 50vw, 33vw", lazy=False) + '</figure>')
     tex_name, tex_w, tex_h, tex_alt = [("terracotta-velvet-1600", 1000, 1500, "Terracotta"), ("copper-veil-1000", 1000, 500, "Copper Veil"), ("engraved-bronze-1000", 1000, 1250, "Engraved Bronze")][ARCH.index(a) % 3]
     texture = ('<figure class="panel{wide}" style="margin:0"><img src="{B}assets/img/' + tex_name + '.webp" width="' + str(tex_w) + '" height="' + str(tex_h) + '" loading="lazy" decoding="async" alt="' + tex_alt + ', one of the ODIRAH textures."></figure>')

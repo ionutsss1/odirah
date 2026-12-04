@@ -453,3 +453,10 @@ main > .mosaic:first-child{padding-top:var(--gap)}
   .quote-art{flex:1 1 0;min-height:0;overflow:hidden}
   .quote-art img{height:100%;max-height:100%;width:auto}
 }
+
+/* product page: buy panel content starts at the top; packshot beside the photo */
+.buy-panel{justify-content:flex-start}
+.buy-panel > .corner{position:static}
+.gallery .panel.pack-art{position:relative}
+.gallery .panel.pack-art img{height:78%;max-width:78%;position:relative;z-index:1}
+.gallery .panel.pack-art::after{content:"";position:absolute;left:50%;bottom:9%;width:50%;height:5%;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(48,30,21,.28),rgba(48,30,21,0))}
