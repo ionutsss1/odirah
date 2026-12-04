@@ -300,6 +300,7 @@ def build_fragrance(a):
     <figure class="panel media" style="margin:0">{wide("{B}", a["id"] + "-wide", "Painterly illustration: " + a["world"])}</figure>
     <div class="panel story-panel">
       <h2 id="world-title" class="reveal">Her world</h2>
+      <figure class="world-art reveal"><img src="{{B}}assets/illustrations/world-{a['id']}.svg" width="1792" height="2432" loading="lazy" decoding="async" alt="Line drawing of {e(a['name'])}’s world: {e(a['world'])}"></figure>
       <p class="dense reveal">{e(a['text'])} {e(a['world'])}</p>
     </div>
   </section>
