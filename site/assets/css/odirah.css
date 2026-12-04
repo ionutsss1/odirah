@@ -444,3 +444,12 @@ main > .mosaic:first-child{padding-top:var(--gap)}
 .kit-card .shot.pack img{height:80%;width:auto;max-width:80%}
 .kit-card .shot.pack::after{bottom:2%}
 @media (max-width:600px){.tile .shot.pack,.kit-card .shot.pack{height:300px}}
+/* closing trio: exactly one screen under the header; the drawing absorbs the difference */
+@media (min-width:961px){
+  .trio{height:max(520px,calc(100svh - 84px - var(--gap)))}
+  .trio .media{min-height:0}
+  .trio > .panel{min-height:0}
+  .quote-panel{gap:20px}
+  .quote-art{flex:1 1 0;min-height:0;overflow:hidden}
+  .quote-art img{height:100%;max-height:100%;width:auto}
+}
