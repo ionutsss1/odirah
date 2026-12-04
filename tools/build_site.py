@@ -323,13 +323,13 @@ def build_fragrance(a):
 
 
 def build_kit():
-    vials = "".join(f"""<article class="panel tile" style="--tone:{a['tone']}">
-      <div class="tile-top"><span class="label">{a['n']}</span></div>
-      <a class="arch" href="{{B}}fragrances/{a['id']}.html" aria-label="{e(a['name'])}">{img("{B}", a["id"], "", "(max-width:600px) 52vw, 20vw")}</a>
+    vials = "".join(f"""<article class="panel tile">
+      <a class="shot" href="{{B}}fragrances/{a['id']}.html" aria-label="{e(a['name'])}">{img("{B}", "product-" + a["id"], "The " + a["name"] + " bottle.", "(max-width:600px) 84vw, 33vw")}</a>
+      <div class="tile-body"><div class="tile-top"><span class="label">{a['n']}</span></div>
       <div class="tile-name"><h3><a href="{{B}}fragrances/{a['id']}.html" style="text-decoration:none">{e(a['name'])}</a></h3><span class="vol">7/10 ml</span></div>
       <p class="arch-name label">{a['arch']}</p>
       <p class="story">{a['story']}</p>
-    </article>""" for a in ARCH)
+    </div></article>""" for a in ARCH)
     body = f"""
   <section class="mosaic pdp" aria-labelledby="kit-h1">
     <div class="gallery">
@@ -398,7 +398,7 @@ def build_shop():
       </div>
     </div>
   </section>
-  <section class="mosaic tiles four" aria-label="All products" data-tiles data-with-kit data-variant="bottle" data-sizes="(max-width:600px) 60vw, (max-width:1060px) 30vw, 16vw"></section>
+  <section class="mosaic tiles four" aria-label="All products" data-tiles data-with-kit data-sizes="(max-width:600px) 60vw, (max-width:1060px) 30vw, 16vw"></section>
 """ + KIT_SPLIT.replace("{KIT_IMG}", wide("{B}", "kit-hand", "A hand holding one Discovery Kit vial above the open box."))
     page("shop.html", "Shop · ODIRAH", "Shop all six fragrances from The Archetypes: HER and the Discovery Kit.",
          body, current="shop.html")

@@ -20,15 +20,13 @@
 
   /* ---------- product tiles ---------- */
   function tile(a,sizes,variant){
-    var media = variant==='bottle'
-      ? '<a class="bottle" href="'+B+'fragrances/'+a.id+'.html" aria-label="'+esc(a.name)+', '+a.arch+'"><img src="'+B+'assets/img/packaging/bottle-'+a.id+'.webp" width="720" height="1234" loading="lazy" decoding="async" alt="The '+esc(a.name)+' bottle, with its name in gold script above the ODIRAH wordmark."></a>'
-      : '<a class="arch" href="'+B+'fragrances/'+a.id+'.html" aria-label="'+esc(a.name)+', '+a.arch+'"><img src="'+B+'assets/img/'+a.id+'-640.webp" srcset="'+B+'assets/img/'+a.id+'-640.webp 640w, '+B+'assets/img/'+a.id+'-1200.webp 1200w" sizes="'+(sizes||'(max-width:600px) 52vw, (max-width:1060px) 30vw, 20vw')+'" width="1200" height="1490" loading="lazy" decoding="async" alt="Painterly illustration of '+a.arch+'’s world for '+esc(a.name)+'."></a>';
+    var media = '<a class="shot" href="'+B+'fragrances/'+a.id+'.html" aria-label="'+esc(a.name)+', '+a.arch+'"><img src="'+B+'assets/img/product-'+a.id+'-640.webp" srcset="'+B+'assets/img/product-'+a.id+'-640.webp 640w, '+B+'assets/img/product-'+a.id+'-1200.webp 1200w" sizes="'+(sizes||'(max-width:600px) 84vw, (max-width:1060px) 50vw, 33vw')+'" width="1200" height="1500" loading="lazy" decoding="async" alt="The '+esc(a.name)+' bottle, its name in gold on the glass."></a>';
     return '<article class="panel tile" data-type="fragrance">'+
-      '<div class="tile-top"><span class="label">'+a.n+'</span></div>'+media+
+      media+'<div class="tile-body"><div class="tile-top"><span class="label">'+a.n+'</span></div>'+
       '<div class="tile-name"><h3><a href="'+B+'fragrances/'+a.id+'.html" style="text-decoration:none">'+esc(a.name)+'</a></h3><span class="vol">100 ml</span></div>'+
       '<p class="arch-name label">'+a.arch+'</p>'+
       '<p class="story">'+a.story+'</p>'+
-      '<button type="button" class="add" data-add="'+a.id+'">Add to bag</button></article>';
+      '<button type="button" class="add" data-add="'+a.id+'">Add to bag</button></div></article>';
   }
   function kitTile(){
     return '<article class="panel tile span2 kit-tile" data-type="kit">'+

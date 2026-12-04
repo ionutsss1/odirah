@@ -406,3 +406,12 @@ main > .mosaic:first-child{padding-top:var(--gap)}
 .footer ul a{font-size:.7rem}
 .foot-base{font-size:.62rem;font-weight:400}
 .foot-news input{font-family:var(--f-sans);font-size:.78rem;letter-spacing:.06em}
+
+/* one product card everywhere: product photo on top, details below */
+.tile:not(.kit-tile){padding:0}
+.tile .shot{display:block;aspect-ratio:4/5;overflow:hidden;background:var(--sandstone)}
+.tile .shot img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+.tile:hover .shot img{transform:scale(1.04)}
+.tile-body{padding:var(--pad);display:flex;flex-direction:column;flex:1}
+.tile-body .tile-top{margin-bottom:14px}
+.tile-body .add{margin-top:auto;padding-top:18px}
