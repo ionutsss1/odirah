@@ -92,7 +92,7 @@ def page(path, title, description, body, current=None, has_hero=False, extra_end
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@400;500&family=Cormorant+SC:wght@500;600&family=Pinyon+Script&display=swap">
 <link rel="stylesheet" href="{base}assets/css/odirah.css?v={VERSION}">
 <script src="{base}assets/js/vendor/gsap.min.js" defer></script>
-<script src="{base}assets/js/vendor/Observer.min.js" defer></script>
+<script src="{base}assets/js/vendor/ScrollTrigger.min.js" defer></script>
 <script src="{base}assets/js/vendor/ScrollToPlugin.min.js" defer></script>
 <script src="{base}assets/js/odirah.js?v={VERSION}" defer></script>
 </head>
@@ -420,7 +420,7 @@ def build_house():
              "Not to perform. Not to play a role. But to feel fully alive.",
              "ODIRAH exists as a house for those worlds.",
              "Each fragrance is not a character to become, but a passage into a world already within you."]
-    lines_html = "".join(f'<span class="reveal">{e(l)}</span>' for l in lines)
+    lines_html = "".join(f'<span class="ink"><span class="ink-t">{e(l)}</span></span>' for l in lines)
     body = f"""
   <section class="mosaic split" aria-labelledby="house-title">
     <figure class="panel media tall" style="margin:0">{wide("{B}", "mirror-wide", "A woman in white stands before a tall mirror in a red rock desert, her reflection looking back.", lazy=False)}</figure>
@@ -442,7 +442,7 @@ def build_house():
   <section class="mosaic" id="manifesto" aria-labelledby="man-title" style="scroll-margin-top:84px">
     <div class="panel manifesto-panel">
       <h2 id="man-title" class="reveal">Here’s to the unseen.</h2>
-      <p class="lines">{lines_html}<span class="reveal last">You are not one version of yourself.</span></p>
+      <p class="lines">{lines_html}<span class="ink last"><span class="ink-t">You are not one version of yourself.</span></span></p>
     </div>
   </section>
 

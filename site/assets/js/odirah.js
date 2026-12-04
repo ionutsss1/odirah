@@ -145,24 +145,64 @@
     m.textContent='Thank you. In the live site this message goes to the house; this preview does not send it.';cf.reset();});
 })();
 
-/* ---------- section-to-section scrolling (GSAP Observer + ScrollTo), desktop only ----------
-   One wheel / trackpad gesture, arrow key or Page Up/Down moves exactly one section.
-   The page never scrolls freely and is never corrected afterwards. */
+/* ---------- manifesto written by a quill, scrubbed by scroll (desktop) ---------- */
 (function(){
-  if(!window.gsap||!window.Observer||!window.ScrollToPlugin)return;
-  var mq=window.matchMedia('(min-width: 861px) and (prefers-reduced-motion: no-preference)');
-  if(!mq.matches)return;
-  gsap.registerPlugin(Observer,ScrollToPlugin);
+  var panel=document.querySelector('.manifesto-panel');
+  if(!panel||!window.gsap||!window.ScrollTrigger)return;
+  if(!window.matchMedia('(min-width: 861px) and (prefers-reduced-motion: no-preference)').matches)return;
+  gsap.registerPlugin(ScrollTrigger);
+  var lines=[].slice.call(panel.querySelectorAll('.ink-t'));
+  if(!lines.length)return;
+  panel.classList.add('ink-on');
+  var base=document.documentElement.getAttribute('data-base')||'';
+  var quill=document.createElement('img');quill.className='quill';quill.alt='';quill.src=base+'assets/illustrations/quill.png';panel.appendChild(quill);
+  var lens=lines.map(function(l){return l.textContent.length;}),total=lens.reduce(function(a,b){return a+b;},0);
+  function render(p){
+    var chars=p*total,acc=0,active=null,frac=0;
+    lines.forEach(function(l,k){
+      var f=Math.max(0,Math.min(1,(chars-acc)/lens[k]));acc+=lens[k];
+      l.style.clipPath='inset(-20% '+((1-f)*100).toFixed(2)+'% -20% 0)';
+      if(f>0&&f<1){active=l;frac=f;}
+    });
+    if(active){
+      var pr=panel.getBoundingClientRect(),r=active.getBoundingClientRect();
+      var x=r.left-pr.left+r.width*frac, y=r.top-pr.top+r.height*.78;
+      var wob=Math.sin(chars*1.7)*3;
+      gsap.set(quill,{x:x,y:y-quill.offsetHeight+wob,rotation:Math.sin(chars*.9)*4});
+      quill.classList.add('is-on');
+    } else quill.classList.remove('is-on');
+  }
+  var st=ScrollTrigger.create({
+    trigger:panel,start:function(){return 'top top+='+document.querySelector('.site-header').offsetHeight;},
+    end:function(){return '+='+Math.round(window.innerHeight*2.6);},
+    pin:true,pinSpacing:true,scrub:.4,
+    onUpdate:function(self){render(self.progress);},
+    onRefresh:function(self){window.__inkZone={start:self.start,end:self.end};render(self.progress);}
+  });
+  window.__inkZone={start:st.start,end:st.end};
+  render(0);
+  window.addEventListener('load',function(){ScrollTrigger.refresh();});
+})();
+
+/* ---------- section-to-section scrolling (GSAP ScrollTo), desktop only ----------
+   One wheel / trackpad gesture, arrow key or Page Up/Down moves exactly one section.
+   Inside the manifesto the page scrolls normally so the quill can write. */
+(function(){
+  if(!window.gsap||!window.ScrollToPlugin)return;
+  if(!window.matchMedia('(min-width: 861px) and (prefers-reduced-motion: no-preference)').matches)return;
+  gsap.registerPlugin(ScrollToPlugin);
   var points=[],busy=false,lastEnd=0;
   function headerH(){var h=document.querySelector('.site-header');return h?h.offsetHeight:0;}
   function docTop(el){return el.getBoundingClientRect().top+window.scrollY;}
   function maxScroll(){return document.documentElement.scrollHeight-window.innerHeight;}
+  function zone(){return window.__inkZone||null;}
   function build(){
-    var hh=headerH(),vh=window.innerHeight,avail=vh-hh,max=maxScroll(),set={};
-    var add=function(y){y=Math.round(Math.max(0,Math.min(max,y)));set[y]=1;};
+    var hh=headerH(),vh=window.innerHeight,avail=vh-hh,max=maxScroll(),set={},z=zone();
+    var add=function(y){y=Math.round(Math.max(0,Math.min(max,y)));if(z&&y>z.start+2&&y<z.end-2)return;set[y]=1;};
     [].slice.call(document.querySelectorAll('main > section, main > .hero, footer.footer')).forEach(function(el){
       var top=docTop(el),h=el.offsetHeight;
       add(el.classList.contains('hero')?0:top-hh);
+      if(el.querySelector('.ink-on')){if(z){add(z.start);add(z.end);}return;}
       if(h>avail+8){
         var rows={};[].slice.call(el.querySelectorAll('.tile')).forEach(function(t){rows[Math.round(docTop(t))]=1;});
         var ys=Object.keys(rows).map(Number);
@@ -174,7 +214,7 @@
     points=Object.keys(set).map(Number).sort(function(a,b){return a-b;});
   }
   function go(dir){
-    if(busy||Date.now()-lastEnd<120)return;
+    if(busy||Date.now()-lastEnd<380)return;
     build();
     var y=window.scrollY,target=null;
     if(dir>0){for(var i=0;i<points.length;i++){if(points[i]>y+4){target=points[i];break;}}}
@@ -183,16 +223,26 @@
     busy=true;
     gsap.to(window,{scrollTo:{y:target,autoKill:false},duration:.9,ease:'power3.inOut',onComplete:function(){busy=false;lastEnd=Date.now();}});
   }
-  Observer.create({
-    target:window,type:'wheel,touch',wheelSpeed:-1,tolerance:12,preventDefault:true,
-    onUp:function(){go(1);},onDown:function(){go(-1);}
-  });
+  function inZone(dir){
+    var z=zone(),y=window.scrollY;if(!z)return false;
+    return dir>0?(y>=z.start-2&&y<z.end-2):(y>z.start+2&&y<=z.end+2);
+  }
+  window.addEventListener('wheel',function(e){
+    if(e.ctrlKey)return;
+    if(e.target.closest&&e.target.closest('.bag,.menu'))return;
+    var dir=e.deltaY>0?1:-1;
+    if(Math.abs(e.deltaY)<2)return;
+    if(!busy&&inZone(dir))return;
+    e.preventDefault();go(dir);
+  },{passive:false});
   window.addEventListener('keydown',function(e){
     if(e.target.closest('input,textarea,select,[contenteditable]'))return;
     if(document.querySelector('.bag.is-open,.menu.is-open'))return;
-    var k=e.key;
-    if(k==='ArrowDown'||k==='PageDown'||(k===' '&&!e.shiftKey)){e.preventDefault();go(1);}
-    else if(k==='ArrowUp'||k==='PageUp'||(k===' '&&e.shiftKey)){e.preventDefault();go(-1);}
+    var k=e.key,dir=0;
+    if(k==='ArrowDown'||k==='PageDown'||(k===' '&&!e.shiftKey))dir=1;
+    else if(k==='ArrowUp'||k==='PageUp'||(k===' '&&e.shiftKey))dir=-1;
+    if(!dir||inZone(dir))return;
+    e.preventDefault();go(dir);
   });
   window.addEventListener('resize',build);window.addEventListener('load',build);build();
 })();

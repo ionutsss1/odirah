@@ -466,3 +466,16 @@ main > .mosaic:first-child{padding-top:var(--gap)}
 .world-art{flex:1 1 0;min-height:200px;margin:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .world-art img{height:100%;max-height:100%;width:auto;max-width:90%;aspect-ratio:1792/2432}
 @media (max-width:860px){.world-art{flex:none}.world-art img{height:auto;width:62%;max-height:none}}
+
+/* manifesto written by a quill as you scroll (desktop) */
+.manifesto-panel{position:relative}
+.manifesto-panel .ink-t{display:inline-block}
+.manifesto-panel.ink-on{height:calc(100svh - 84px - var(--gap));display:flex;flex-direction:column;justify-content:center;padding-block:28px}
+.manifesto-panel.ink-on .lines{margin-top:24px;font-size:clamp(1.02rem,.8rem + .5vw,1.32rem);line-height:1.62}
+.manifesto-panel.ink-on .last{margin-top:16px}
+.manifesto-panel.ink-on .ink-t{clip-path:inset(-20% 100% -20% 0);will-change:clip-path}
+.quill{position:absolute;left:0;top:0;width:clamp(56px,5vw,84px);height:auto;pointer-events:none;opacity:0;transform-origin:0 100%;transition:opacity .4s;z-index:2}
+.manifesto-panel.ink-on .quill.is-on{opacity:1}
+.manifesto-panel.ink-on .lines{max-width:none}
+.manifesto-panel.ink-on .ink-t{white-space:nowrap}
+.quill{width:clamp(64px,5.4vw,96px)}
