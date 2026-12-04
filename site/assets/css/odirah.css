@@ -431,3 +431,16 @@ main > .mosaic:first-child{padding-top:var(--gap)}
 .tile .shot.pack{position:relative}
 .tile .shot.pack img{filter:none;position:relative;z-index:1}
 .tile .shot.pack::after{content:"";position:absolute;left:50%;bottom:2%;width:52%;height:6%;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(48,30,21,.28),rgba(48,30,21,0));z-index:0}
+
+/* Discovery Kit card: same structure as the bottle cards; image row matches their height */
+.kit-card .shot.pack{aspect-ratio:8/5;align-items:center;padding:clamp(24px,3vw,48px) 0}
+.kit-card .shot.pack img{height:auto;width:62%;max-width:62%}
+.kit-card .shot.pack::after{bottom:9%;width:56%}
+@media (max-width:600px){.kit-card .shot.pack{aspect-ratio:4/5}.kit-card .shot.pack img{width:86%;max-width:86%}}
+/* cap product-card image height so a whole card (image + text) fits on one screen */
+.tile .shot.pack,.kit-card .shot.pack{aspect-ratio:auto;height:clamp(240px,calc(100svh - 84px - 330px),440px);padding:24px 0 0}
+.tile .shot.pack img{height:86%;width:auto;max-width:80%}
+.kit-card .shot.pack{align-items:flex-end}
+.kit-card .shot.pack img{height:80%;width:auto;max-width:80%}
+.kit-card .shot.pack::after{bottom:2%}
+@media (max-width:600px){.tile .shot.pack,.kit-card .shot.pack{height:300px}}

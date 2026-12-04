@@ -29,15 +29,13 @@
       '<button type="button" class="add" data-add="'+a.id+'">Add to bag</button></div></article>';
   }
   function kitTile(){
-    return '<article class="panel tile span2 kit-tile" data-type="kit">'+
-      '<a class="kit-photo" href="'+B+'discovery-kit.html" aria-label="Discovery Kit"><img src="'+B+'assets/img/discovery-kit-1600.webp" srcset="'+B+'assets/img/discovery-kit-800.webp 800w, '+B+'assets/img/discovery-kit-1600.webp 1600w" sizes="(max-width:600px) 84vw, (max-width:1060px) 50vw, 28vw" width="1600" height="1200" loading="lazy" decoding="async" alt="The Discovery Kit: an open brown linen box holding six vials with stone caps."></a>'+
-      '<div class="kit-copy">'+
-        '<div class="tile-top"><span class="label">I–VI</span></div>'+
-        '<div><h3 class="kit-name"><a href="'+B+'discovery-kit.html" style="text-decoration:none">Discovery Kit</a></h3>'+
-        '<p class="arch-name label">All six archetypes · 6 × 7/10 ml</p>'+
-        '<p class="story">Meet all six before you choose a full size.</p>'+
-        '<button type="button" class="add" data-add="kit">Add to bag</button></div>'+
-      '</div></article>';
+    return '<article class="panel tile span2 kit-card" data-type="kit">'+
+      '<a class="shot pack" href="'+B+'discovery-kit.html" aria-label="Discovery Kit"><img src="'+B+'assets/img/bottles/discovery-kit.webp" width="835" height="764" loading="lazy" decoding="async" alt="The Discovery Kit: an open box holding six vials."></a>'+
+      '<div class="tile-body"><div class="tile-top"><span class="label">I–VI</span></div>'+
+      '<div class="tile-name"><h3><a href="'+B+'discovery-kit.html" style="text-decoration:none;font-family:var(--f-serif);font-weight:500">Discovery Kit</a></h3><span class="vol">6 × 7/10 ml</span></div>'+
+      '<p class="arch-name label">All six archetypes</p>'+
+      '<p class="story">Meet all six before you choose a full size.</p>'+
+      '<button type="button" class="add" data-add="kit">Add to bag</button></div></article>';
   }
   $$('[data-tiles]').forEach(function(el){
     var ex=el.getAttribute('data-exclude'), sizes=el.getAttribute('data-sizes');
@@ -58,7 +56,7 @@
   /* ---------- header ---------- */
   var header=$('.site-header'), hero=$('.hero');
   if(hero){
-    var onScroll=function(){header.classList.toggle('is-solid',window.scrollY>hero.offsetHeight-84);};
+    var onScroll=function(){header.classList.toggle('is-solid',window.scrollY>=hero.offsetHeight-90);};
     onScroll(); window.addEventListener('scroll',onScroll,{passive:true});
   }
 
@@ -145,4 +143,47 @@
     if(!okEmail(em)){m.textContent='Please enter a valid email address so we can reply.';return;}
     if(!msg){m.textContent='Please write a short message.';return;}
     m.textContent='Thank you. In the live site this message goes to the house; this preview does not send it.';cf.reset();});
+})();
+
+/* ---------- section snapping (GSAP ScrollTrigger), desktop only ---------- */
+(function(){
+  if(!window.gsap||!window.ScrollTrigger)return;
+  var mq=window.matchMedia('(min-width: 861px) and (prefers-reduced-motion: no-preference)');
+  if(!mq.matches)return;
+  gsap.registerPlugin(ScrollTrigger);
+  var points=[];
+  function headerH(){var h=document.querySelector('.site-header');return h?h.offsetHeight:0;}
+  function docTop(el){return el.getBoundingClientRect().top+window.scrollY;}
+  function build(){
+    var hh=headerH(), vh=window.innerHeight, avail=vh-hh, max=ScrollTrigger.maxScroll(window), set={};
+    var add=function(y){y=Math.round(Math.max(0,Math.min(max,y)));set[y]=1;};
+    var blocks=[].slice.call(document.querySelectorAll('main > section, main > .hero, footer.footer'));
+    blocks.forEach(function(el,i){
+      var top=docTop(el), h=el.offsetHeight;
+      add(el.classList.contains('hero')?0:top-hh);
+      if(h>avail+8){
+        var rows={};[].slice.call(el.querySelectorAll('.tile')).forEach(function(t){rows[Math.round(docTop(t))]=1;});
+        var ys=Object.keys(rows).map(Number);
+        if(ys.length>1){ys.forEach(function(y){add(y-hh);});}
+        else{for(var y=top-hh+avail;y<top+h-vh;y+=avail)add(y);add(top+h-vh);}
+      }
+    });
+    add(max);
+    points=Object.keys(set).map(Number).sort(function(a,b){return a-b;});
+  }
+  ScrollTrigger.addEventListener('refresh',build);
+  ScrollTrigger.create({
+    start:0,end:'max',
+    snap:{
+      snapTo:function(v){
+        var max=ScrollTrigger.maxScroll(window);if(!max||!points.length)return v;
+        var y=v*max,best=points[0];
+        points.forEach(function(p){if(Math.abs(p-y)<Math.abs(best-y))best=p;});
+        return best/max;
+      },
+      duration:{min:.35,max:.8},delay:.08,ease:'power2.inOut'
+    }
+  });
+  window.addEventListener('load',function(){ScrollTrigger.refresh();});
+  build();
 })();
