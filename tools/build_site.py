@@ -266,12 +266,12 @@ def build_fragrance(a):
     tex_name, tex_w, tex_h, tex_alt = [("terracotta-velvet-1600", 1000, 1500, "Terracotta"), ("copper-veil-1000", 1000, 500, "Copper Veil"), ("engraved-bronze-1000", 1000, 1250, "Engraved Bronze")][ARCH.index(a) % 3]
     texture = ('<figure class="panel{wide}" style="margin:0"><img src="{B}assets/img/' + tex_name + '.webp" width="' + str(tex_w) + '" height="' + str(tex_h) + '" loading="lazy" decoding="async" alt="' + tex_alt + ', one of the ODIRAH textures."></figure>')
     sleeve = ('<figure class="panel art" style="margin:0"><img src="{B}assets/img/packaging/sleeve-velvet-and-poise-print.webp" width="338" height="1140" loading="lazy" decoding="async" alt="The Velvet & Poise box sleeve, printed with the palace illustration and the ODIRAH wordmark."><figcaption class="label">The box</figcaption></figure>')
+    box = ('<figure class="panel" style="margin:0">' + img("{B}", "box-" + a["id"], "The " + a["name"] + " box beside its bottle on a sandstone plinth.", "(max-width:960px) 50vw, 33vw", w=1200, h=1490) + '</figure>')
+    tex = texture.replace("{wide}", "")
     if a["id"] == "stars-and-whisper":
-        gallery = photo + illus + art + texture.replace("{wide}", "")
-    elif a["id"] == "velvet-and-poise":
-        gallery = art + illus + sleeve + texture.replace("{wide}", "")
+        gallery = photo + illus + art + box
     else:
-        gallery = art + illus + texture.replace("{wide}", " wide")
+        gallery = art + illus + box + tex
     body = f"""
   <section class="mosaic pdp" aria-labelledby="p-title">
     <div class="gallery">
