@@ -418,5 +418,8 @@ main > .mosaic:first-child{padding-top:var(--gap)}
 
 /* vision panel: illustration fills the space between quote and text */
 .quote-art{flex:1 1 auto;min-height:180px;margin:0;display:flex;justify-content:center;align-items:center}
-.quote-art img{height:100%;max-height:420px;width:auto;max-width:72%;aspect-ratio:3/4;object-fit:cover;border-radius:999px 999px 0 0;box-shadow:0 30px 40px -28px rgba(48,30,21,.45)}
-@media (max-width:600px){.quote-art img{height:auto;width:62%;max-height:none}}
+.quote-art img{height:100%;max-height:440px;width:auto;max-width:80%;aspect-ratio:1792/2432}
+@media (max-width:600px){.quote-art img{height:auto;width:58%;max-height:none}}
+/* closing trio: photo stretches to the row height instead of a fixed shape */
+@media (min-width:961px){.trio .media{aspect-ratio:auto;min-height:clamp(480px,42vw,760px)}}
+@media (min-width:601px) and (max-width:960px){.trio .media{aspect-ratio:auto;min-height:480px}}
