@@ -3,10 +3,10 @@
    Type stand-ins: Cormorant for Mrs Eaves, Pinyon Script for Sinfonietta. */
 :root{
   --deep:#301E15; --brown:#6A4130; --gold:#B89367; --blush:#E3D5CF;
-  --terracotta:#8A361C; --rose:#A38E83; --cream:#CDBFAE;
-  --tile:#F1EAE6;            /* panel surface */
-  --ground:#D9CBC4;          /* gutter colour between panels */
-  --line:rgba(48,30,21,.16);
+  --terracotta:#8A361C; --dune:#A38E83; --sandstone:#CDBFAE;   /* secondary palette, manual v2 */
+  --tile:var(--blush);       /* panels: Blush (primary) */
+  --ground:var(--sandstone); /* the space in between: Sandstone */
+  --line:rgba(163,142,131,.8); /* details: Dune */
   --line-light:rgba(227,213,207,.26);
   --gap:6px;
   --pad:clamp(20px,2.6vw,40px);
@@ -74,7 +74,7 @@ p{margin:0}
 .menu .utility{margin-top:auto;display:flex;gap:24px}
 
 /* hero */
-.hero{position:relative;height:max(620px,94svh);color:var(--blush);background:var(--brown);overflow:hidden}
+.hero{position:relative;height:100vh;height:100svh;min-height:560px;color:var(--blush);background:var(--brown);overflow:hidden}
 .hero img,.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:66% 40%}
 .hero img{transform:scale(1.05);animation:settle 2.6s var(--ease) forwards}
 .hero video{opacity:0;transition:opacity 1.6s var(--ease)}
@@ -95,17 +95,16 @@ p{margin:0}
 /* fragrance tiles */
 .tiles{grid-template-columns:repeat(3,minmax(0,1fr));padding-top:var(--gap)}
 .tile{display:flex;flex-direction:column;padding:var(--pad);transition:background-color .7s var(--ease)}
-.tile:hover{background:var(--tone,var(--tile))}
 .tile-top{display:flex;justify-content:space-between;align-items:baseline;font-variant-numeric:lining-nums}
 .tile-top .label{color:var(--brown)}
-.arch{display:block;width:min(62%,300px);margin:clamp(28px,4vw,56px) auto clamp(28px,4vw,52px);aspect-ratio:3/4;border-radius:999px 999px 0 0;overflow:hidden;background:var(--cream);box-shadow:0 30px 40px -28px rgba(48,30,21,.45)}
+.arch{display:block;width:min(62%,300px);margin:clamp(28px,4vw,56px) auto clamp(28px,4vw,52px);aspect-ratio:3/4;border-radius:999px 999px 0 0;overflow:hidden;background:var(--sandstone);box-shadow:0 30px 40px -28px rgba(48,30,21,.45)}
 .arch img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
 .tile:hover .arch img{transform:scale(1.05)}
 .tile-name{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
 .tile-name h3{font-family:var(--f-script);font-weight:400;font-size:clamp(1.9rem,1.5rem + 1vw,2.5rem);letter-spacing:0;line-height:1.05}
 .tile-name .vol{font-size:1rem;white-space:nowrap}
 .tile .arch-name{margin-top:4px;color:var(--brown)}
-.tile .story{margin-top:10px;font-size:.98rem;color:rgba(48,30,21,.62);max-width:30ch;min-height:3em}
+.tile .story{margin-top:10px;font-size:.98rem;color:var(--brown);max-width:30ch;min-height:3em}
 .tile .add{align-self:flex-start;margin-top:18px;font-family:var(--f-sc);font-weight:600;font-size:.74rem;letter-spacing:.16em;padding:8px 0;border-bottom:1px solid currentColor}
 .tile .add:hover{color:var(--brown)}
 @media (max-width:1060px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -228,7 +227,7 @@ main > .mosaic:first-child{padding-top:var(--gap)}
 .kit-panel .index-list,.on-dark .index-list{border-color:var(--line-light)}
 
 /* chapter text panel */
-.chapter .text-panel{background:var(--tone,var(--tile));transition:background-color .8s var(--ease)}
+.chapter .text-panel{background:var(--tile)}
 .chapter h2.script{font-family:var(--f-script);font-weight:400;font-size:clamp(2.8rem,2rem + 2.6vw,4.4rem);letter-spacing:0;line-height:1.05}
 .chapter .arch-name{color:var(--brown);margin-top:8px}
 .chapter .story{font-style:italic;font-size:clamp(1.2rem,1.05rem + .5vw,1.45rem);line-height:1.4;margin-top:22px;max-width:24rem}
@@ -343,3 +342,17 @@ main > .mosaic:first-child{padding-top:var(--gap)}
 .remove{font-size:.66rem;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:1px}
 
 .menu .utility a{font-family:var(--f-sans);font-weight:500;font-size:.68rem;text-transform:uppercase;letter-spacing:.14em;text-decoration:none}
+
+/* ---------- packaging: real bottle label artwork and sleeves ---------- */
+.gallery .panel.art{background:var(--tile);display:flex;align-items:center;justify-content:center}
+.gallery .panel.art img{position:static;width:auto;height:84%;max-width:84%;object-fit:contain}
+.gallery figcaption{position:absolute;left:var(--pad);bottom:calc(var(--pad) - 8px);color:var(--brown)}
+.tile .bottle{display:block;width:min(64%,250px);margin:clamp(16px,2vw,28px) auto clamp(18px,2.4vw,32px)}
+.tile .bottle img{width:100%;height:auto;transition:transform 1.2s var(--ease)}
+.tile:hover .bottle img{transform:translateY(-4px)}
+
+/* header: links left, wordmark centred, utilities right */
+.nav-start{display:flex;align-items:center;min-width:0}
+.nav .logo{justify-self:center}
+@media (max-width:1240px) and (min-width:1101px){.nav-links{gap:20px}.nav a,.nav button{letter-spacing:.1em}}
+@media (max-width:1100px){.nav-links,.nav-end .hide-m{display:none}.menu-btn{display:inline-block}}

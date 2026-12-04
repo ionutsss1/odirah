@@ -90,9 +90,11 @@ def page(path, title, description, body, current=None, has_hero=False, extra_end
 
 <header class="site-header" id="top">
   <div class="nav">
-    <button class="menu-btn" type="button" aria-controls="menu" aria-expanded="false" data-open-menu>Menu</button>
+    <div class="nav-start">
+      <button class="menu-btn" type="button" aria-controls="menu" aria-expanded="false" data-open-menu>Menu</button>
+      <ul class="nav-links">{links}</ul>
+    </div>
     <a class="logo" href="{base}index.html" aria-label="ODIRAH, home"><svg viewBox="{VB}" aria-hidden="true"><use href="#wordmark"/></svg></a>
-    <ul class="nav-links">{links}</ul>
     <div class="nav-end">
       <a class="hide-m" href="{base}shop.html">Search</a>
       <a class="hide-m" href="#account" data-soon="Accounts arrive with the Shopify build.">Account</a>
@@ -237,12 +239,21 @@ def build_collection():
 
 def build_fragrance(a):
     others = a["id"]
+    photo = ('<figure class="panel" style="margin:0">' + img("{B}", "bottle-on-stone", "The Stars & Whisper bottle: amber eau de parfum with a round stone stopper, resting on a rock in warm light.", "(max-width:960px) 50vw, 33vw", lazy=False) + '</figure>')
+    art = (f'<figure class="panel art" style="margin:0"><img src="{{B}}assets/img/packaging/bottle-{a["id"]}.webp" width="560" height="960" decoding="async" alt="The {e(a["name"])} bottle: its name in gold script above the ODIRAH wordmark."><figcaption class="label">The bottle</figcaption></figure>')
+    illus = ('<figure class="panel" style="margin:0">' + img("{B}", a["id"], "Painterly illustration for " + a["name"] + ": " + a["world"], "(max-width:960px) 50vw, 33vw", lazy=False) + '</figure>')
+    texture = ('<figure class="panel{wide}" style="margin:0"><img src="{B}assets/img/terracotta-velvet-1600.webp" width="1000" height="1500" loading="lazy" decoding="async" alt="Close-up of terracotta velvet, one of the ODIRAH textures."></figure>')
+    sleeve = ('<figure class="panel art" style="margin:0"><img src="{B}assets/img/packaging/sleeve-velvet-and-poise-print.webp" width="338" height="1140" loading="lazy" decoding="async" alt="The Velvet & Poise box sleeve, printed with the palace illustration and the ODIRAH wordmark."><figcaption class="label">The box</figcaption></figure>')
+    if a["id"] == "stars-and-whisper":
+        gallery = photo + illus + art + texture.replace("{wide}", "")
+    elif a["id"] == "velvet-and-poise":
+        gallery = art + illus + sleeve + texture.replace("{wide}", "")
+    else:
+        gallery = art + illus + texture.replace("{wide}", " wide")
     body = f"""
   <section class="mosaic pdp" aria-labelledby="p-title">
     <div class="gallery">
-      <figure class="panel" style="margin:0">{img("{B}", "bottle-on-stone", "The ODIRAH bottle: amber eau de parfum with a round stone stopper, on sandstone.", "(max-width:960px) 50vw, 33vw", lazy=False)}</figure>
-      <figure class="panel" style="margin:0">{img("{B}", a["id"], "Painterly illustration for " + a["name"] + ": " + a["world"], "(max-width:960px) 50vw, 33vw", lazy=False)}</figure>
-      <figure class="panel wide" style="margin:0"><img src="{{B}}assets/img/terracotta-velvet-1600.webp" width="1600" height="905" loading="lazy" decoding="async" alt="Close-up of terracotta velvet, the texture of the ODIRAH packaging."></figure>
+      {gallery}
     </div>
     <div class="panel buy-panel">
       <span class="label corner">{a['n']}</span>
@@ -266,7 +277,7 @@ def build_fragrance(a):
 
   <section class="mosaic split" aria-labelledby="world-title">
     <figure class="panel media" style="margin:0">{img("{B}", a["id"], a["world"], "(max-width:860px) 100vw, 66vw")}</figure>
-    <div class="panel story-panel" style="background:{a['tone']}">
+    <div class="panel story-panel">
       <h2 id="world-title" class="reveal">Her world</h2>
       <p class="dense reveal">{e(a['text'])} {e(a['world'])}</p>
     </div>
@@ -368,7 +379,7 @@ def build_shop():
       </div>
     </div>
   </section>
-  <section class="mosaic tiles four" aria-label="All products" data-tiles data-with-kit data-sizes="(max-width:600px) 60vw, (max-width:1060px) 30vw, 16vw"></section>
+  <section class="mosaic tiles four" aria-label="All products" data-tiles data-with-kit data-variant="bottle" data-sizes="(max-width:600px) 60vw, (max-width:1060px) 30vw, 16vw"></section>
 """ + KIT_SPLIT
     page("shop.html", "Shop · ODIRAH", "Shop all six fragrances from The Archetypes: HER and the Discovery Kit.",
          body, current="shop.html")

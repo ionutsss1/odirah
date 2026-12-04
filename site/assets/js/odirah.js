@@ -19,17 +19,19 @@
   ARCH.forEach(function(a){PRODUCTS[a.id]={name:a.name,meta:'100 ml · '+a.arch,img:B+'assets/img/'+a.id+'-640.webp',script:true};});
 
   /* ---------- product tiles ---------- */
-  function tile(a,sizes){
-    return '<article class="panel tile" data-type="fragrance" style="--tone:'+a.tone+'">'+
-      '<div class="tile-top"><span class="label">'+a.n+'</span></div>'+
-      '<a class="arch" href="'+B+'fragrances/'+a.id+'.html" aria-label="'+esc(a.name)+', '+a.arch+'"><img src="'+B+'assets/img/'+a.id+'-640.webp" srcset="'+B+'assets/img/'+a.id+'-640.webp 640w, '+B+'assets/img/'+a.id+'-1200.webp 1200w" sizes="'+(sizes||'(max-width:600px) 52vw, (max-width:1060px) 30vw, 20vw')+'" width="1200" height="1490" loading="lazy" decoding="async" alt="Painterly illustration of '+a.arch+'’s world for '+esc(a.name)+'."></a>'+
+  function tile(a,sizes,variant){
+    var media = variant==='bottle'
+      ? '<a class="bottle" href="'+B+'fragrances/'+a.id+'.html" aria-label="'+esc(a.name)+', '+a.arch+'"><img src="'+B+'assets/img/packaging/bottle-'+a.id+'.webp" width="720" height="1234" loading="lazy" decoding="async" alt="The '+esc(a.name)+' bottle, with its name in gold script above the ODIRAH wordmark."></a>'
+      : '<a class="arch" href="'+B+'fragrances/'+a.id+'.html" aria-label="'+esc(a.name)+', '+a.arch+'"><img src="'+B+'assets/img/'+a.id+'-640.webp" srcset="'+B+'assets/img/'+a.id+'-640.webp 640w, '+B+'assets/img/'+a.id+'-1200.webp 1200w" sizes="'+(sizes||'(max-width:600px) 52vw, (max-width:1060px) 30vw, 20vw')+'" width="1200" height="1490" loading="lazy" decoding="async" alt="Painterly illustration of '+a.arch+'’s world for '+esc(a.name)+'."></a>';
+    return '<article class="panel tile" data-type="fragrance">'+
+      '<div class="tile-top"><span class="label">'+a.n+'</span></div>'+media+
       '<div class="tile-name"><h3><a href="'+B+'fragrances/'+a.id+'.html" style="text-decoration:none">'+esc(a.name)+'</a></h3><span class="vol">100 ml</span></div>'+
       '<p class="arch-name label">'+a.arch+'</p>'+
       '<p class="story">'+a.story+'</p>'+
       '<button type="button" class="add" data-add="'+a.id+'">Add to bag</button></article>';
   }
   function kitTile(){
-    return '<article class="panel tile span2" data-type="kit" style="--tone:#E6DAD3">'+
+    return '<article class="panel tile span2" data-type="kit">'+
       '<div class="tile-top"><span class="label">I–VI</span></div>'+
       '<a class="arch" href="'+B+'discovery-kit.html" aria-label="Discovery Kit"><img src="'+B+'assets/img/discovery-kit-800.webp" width="800" height="600" loading="lazy" decoding="async" alt="The Discovery Kit box with six vials."></a>'+
       '<div class="tile-name"><h3 style="font-family:var(--f-serif);font-weight:500;font-size:clamp(1.8rem,1.4rem + 1vw,2.4rem)"><a href="'+B+'discovery-kit.html" style="text-decoration:none">Discovery Kit</a></h3><span class="vol">6 × 7/10 ml</span></div>'+
@@ -39,7 +41,8 @@
   }
   $$('[data-tiles]').forEach(function(el){
     var ex=el.getAttribute('data-exclude'), sizes=el.getAttribute('data-sizes');
-    var html=ARCH.filter(function(a){return a.id!==ex;}).map(function(a){return tile(a,sizes);}).join('');
+    var variant=el.getAttribute('data-variant');
+    var html=ARCH.filter(function(a){return a.id!==ex;}).map(function(a){return tile(a,sizes,variant);}).join('');
     if(el.hasAttribute('data-with-kit')) html+=kitTile();
     el.innerHTML=html;
   });
