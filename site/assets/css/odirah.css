@@ -399,3 +399,10 @@ main > .mosaic:first-child{padding-top:var(--gap)}
   .tiles .kit-tile{align-self:flex-start}
   .kit-copy{justify-content:flex-start;gap:14px}
 }
+/* footer links and headings in the navigation sans */
+.footer h3,.footer ul a,.foot-base{font-family:var(--f-sans);font-weight:500;text-transform:uppercase;letter-spacing:.14em}
+.footer h3{font-size:.66rem;color:var(--brown)}
+.footer ul{gap:12px}
+.footer ul a{font-size:.7rem}
+.foot-base{font-size:.62rem;font-weight:400}
+.foot-news input{font-family:var(--f-sans);font-size:.78rem;letter-spacing:.06em}
