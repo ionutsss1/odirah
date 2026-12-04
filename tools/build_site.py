@@ -77,7 +77,7 @@ def page(path, title, description, body, current=None, has_hero=False, extra_end
 <link rel="icon" href="{base}assets/brand/odirah-wordmark.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Cormorant+SC:wght@500;600&family=Pinyon+Script&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@400;500&family=Cormorant+SC:wght@500;600&family=Pinyon+Script&display=swap">
 <link rel="stylesheet" href="{base}assets/css/odirah.css">
 <script src="{base}assets/js/odirah.js" defer></script>
 </head>

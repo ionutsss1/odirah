@@ -12,6 +12,7 @@
   --pad:clamp(20px,2.6vw,40px);
   --f-sc:"Cormorant SC","Mrs Eaves",Georgia,serif;
   --f-serif:"Cormorant Garamond","Mrs Eaves",Georgia,"Times New Roman",serif;
+  --f-sans:"Jost","Futura","Avenir Next","Helvetica Neue",Arial,sans-serif;
   --f-script:"Pinyon Script","Sinfonietta","Snell Roundhand",cursive;
   --ease:cubic-bezier(.22,.61,.36,1);
   color-scheme:light;
@@ -333,3 +334,12 @@ main > .mosaic:first-child{padding-top:var(--gap)}
 .lost{min-height:70svh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:24px;padding:var(--pad)}
 .lost h1{font-size:clamp(2.6rem,1.8rem + 3.4vw,5rem);max-width:14ch}
 @media (max-width:860px){.split .media.tall{min-height:0}}
+
+/* ---------- buttons use the sans ---------- */
+.btn,.tile .add,.chip,.film-toggle,.foot-news button,.copy-line button,button.label,.remove{
+  font-family:var(--f-sans);font-weight:500;text-transform:uppercase;letter-spacing:.12em;font-feature-settings:normal}
+.btn{font-size:.72rem}
+.tile .add,.film-toggle,.foot-news button,.copy-line button,button.label{font-size:.68rem}
+.chip{font-size:.68rem}
+.chip span{font-family:var(--f-sans);font-size:.68rem;letter-spacing:.04em}
+.remove{font-size:.66rem;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:1px}
