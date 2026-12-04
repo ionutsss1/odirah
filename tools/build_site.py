@@ -12,6 +12,17 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
 SRC = ROOT / "tools" / "src"
 
+import hashlib
+
+
+def asset_version():
+    """Short content hash of the shared CSS and JS, so browsers fetch fresh copies after every change."""
+    h = hashlib.sha1()
+    for f in ("assets/css/odirah.css", "assets/js/odirah.js"):
+        h.update((SITE / f).read_bytes())
+    return h.hexdigest()[:10]
+
+
 WORDMARK = re.search(r' d="([^"]+)"', (SITE / "assets/brand/odirah-wordmark.svg").read_text()).group(1)
 VB = "0 0 1104.91 221.00"
 ARROW = '<svg aria-hidden="true"><use href="#arrow"/></svg>'
@@ -58,6 +69,7 @@ def img(base, name, alt, sizes, small=640, large=1200, w=1200, h=1490, lazy=True
 
 
 def page(path, title, description, body, current=None, has_hero=False, extra_end=""):
+    VERSION = asset_version()
     depth = path.count("/")
     base = "../" * depth
     links = "".join(
@@ -78,8 +90,8 @@ def page(path, title, description, body, current=None, has_hero=False, extra_end
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@400;500&family=Cormorant+SC:wght@500;600&family=Pinyon+Script&display=swap">
-<link rel="stylesheet" href="{base}assets/css/odirah.css">
-<script src="{base}assets/js/odirah.js" defer></script>
+<link rel="stylesheet" href="{base}assets/css/odirah.css?v={VERSION}">
+<script src="{base}assets/js/odirah.js?v={VERSION}" defer></script>
 </head>
 <body{' class="has-hero"' if has_hero else ''}>
 <a class="skip" href="#main">Skip to content</a>
