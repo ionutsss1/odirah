@@ -92,7 +92,8 @@ def page(path, title, description, body, current=None, has_hero=False, extra_end
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@400;500&family=Cormorant+SC:wght@500;600&family=Pinyon+Script&display=swap">
 <link rel="stylesheet" href="{base}assets/css/odirah.css?v={VERSION}">
 <script src="{base}assets/js/vendor/gsap.min.js" defer></script>
-<script src="{base}assets/js/vendor/ScrollTrigger.min.js" defer></script>
+<script src="{base}assets/js/vendor/Observer.min.js" defer></script>
+<script src="{base}assets/js/vendor/ScrollToPlugin.min.js" defer></script>
 <script src="{base}assets/js/odirah.js?v={VERSION}" defer></script>
 </head>
 <body{' class="has-hero"' if has_hero else ''}>

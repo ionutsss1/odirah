@@ -145,21 +145,23 @@
     m.textContent='Thank you. In the live site this message goes to the house; this preview does not send it.';cf.reset();});
 })();
 
-/* ---------- section snapping (GSAP ScrollTrigger), desktop only ---------- */
+/* ---------- section-to-section scrolling (GSAP Observer + ScrollTo), desktop only ----------
+   One wheel / trackpad gesture, arrow key or Page Up/Down moves exactly one section.
+   The page never scrolls freely and is never corrected afterwards. */
 (function(){
-  if(!window.gsap||!window.ScrollTrigger)return;
+  if(!window.gsap||!window.Observer||!window.ScrollToPlugin)return;
   var mq=window.matchMedia('(min-width: 861px) and (prefers-reduced-motion: no-preference)');
   if(!mq.matches)return;
-  gsap.registerPlugin(ScrollTrigger);
-  var points=[];
+  gsap.registerPlugin(Observer,ScrollToPlugin);
+  var points=[],busy=false,lastEnd=0;
   function headerH(){var h=document.querySelector('.site-header');return h?h.offsetHeight:0;}
   function docTop(el){return el.getBoundingClientRect().top+window.scrollY;}
+  function maxScroll(){return document.documentElement.scrollHeight-window.innerHeight;}
   function build(){
-    var hh=headerH(), vh=window.innerHeight, avail=vh-hh, max=ScrollTrigger.maxScroll(window), set={};
+    var hh=headerH(),vh=window.innerHeight,avail=vh-hh,max=maxScroll(),set={};
     var add=function(y){y=Math.round(Math.max(0,Math.min(max,y)));set[y]=1;};
-    var blocks=[].slice.call(document.querySelectorAll('main > section, main > .hero, footer.footer'));
-    blocks.forEach(function(el,i){
-      var top=docTop(el), h=el.offsetHeight;
+    [].slice.call(document.querySelectorAll('main > section, main > .hero, footer.footer')).forEach(function(el){
+      var top=docTop(el),h=el.offsetHeight;
       add(el.classList.contains('hero')?0:top-hh);
       if(h>avail+8){
         var rows={};[].slice.call(el.querySelectorAll('.tile')).forEach(function(t){rows[Math.round(docTop(t))]=1;});
@@ -171,19 +173,26 @@
     add(max);
     points=Object.keys(set).map(Number).sort(function(a,b){return a-b;});
   }
-  ScrollTrigger.addEventListener('refresh',build);
-  ScrollTrigger.create({
-    start:0,end:'max',
-    snap:{
-      snapTo:function(v){
-        var max=ScrollTrigger.maxScroll(window);if(!max||!points.length)return v;
-        var y=v*max,best=points[0];
-        points.forEach(function(p){if(Math.abs(p-y)<Math.abs(best-y))best=p;});
-        return best/max;
-      },
-      duration:{min:.35,max:.8},delay:.08,ease:'power2.inOut'
-    }
+  function go(dir){
+    if(busy||Date.now()-lastEnd<120)return;
+    build();
+    var y=window.scrollY,target=null;
+    if(dir>0){for(var i=0;i<points.length;i++){if(points[i]>y+4){target=points[i];break;}}}
+    else{for(var j=points.length-1;j>=0;j--){if(points[j]<y-4){target=points[j];break;}}}
+    if(target===null)return;
+    busy=true;
+    gsap.to(window,{scrollTo:{y:target,autoKill:false},duration:.9,ease:'power3.inOut',onComplete:function(){busy=false;lastEnd=Date.now();}});
+  }
+  Observer.create({
+    target:window,type:'wheel,touch',wheelSpeed:-1,tolerance:12,preventDefault:true,
+    onUp:function(){go(1);},onDown:function(){go(-1);}
   });
-  window.addEventListener('load',function(){ScrollTrigger.refresh();});
-  build();
+  window.addEventListener('keydown',function(e){
+    if(e.target.closest('input,textarea,select,[contenteditable]'))return;
+    if(document.querySelector('.bag.is-open,.menu.is-open'))return;
+    var k=e.key;
+    if(k==='ArrowDown'||k==='PageDown'||(k===' '&&!e.shiftKey)){e.preventDefault();go(1);}
+    else if(k==='ArrowUp'||k==='PageUp'||(k===' '&&e.shiftKey)){e.preventDefault();go(-1);}
+  });
+  window.addEventListener('resize',build);window.addEventListener('load',build);build();
 })();
