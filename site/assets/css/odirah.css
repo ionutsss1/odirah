@@ -415,3 +415,8 @@ main > .mosaic:first-child{padding-top:var(--gap)}
 .tile-body{padding:var(--pad);display:flex;flex-direction:column;flex:1}
 .tile-body .tile-top{margin-bottom:14px}
 .tile-body .add{margin-top:auto;padding-top:18px}
+
+/* vision panel: illustration fills the space between quote and text */
+.quote-art{flex:1 1 auto;min-height:180px;margin:0;display:flex;justify-content:center;align-items:center}
+.quote-art img{height:100%;max-height:420px;width:auto;max-width:72%;aspect-ratio:3/4;object-fit:cover;border-radius:999px 999px 0 0;box-shadow:0 30px 40px -28px rgba(48,30,21,.45)}
+@media (max-width:600px){.quote-art img{height:auto;width:62%;max-height:none}}
