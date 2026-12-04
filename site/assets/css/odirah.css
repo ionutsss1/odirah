@@ -479,3 +479,12 @@ main > .mosaic:first-child{padding-top:var(--gap)}
 .manifesto-panel.ink-on .lines{max-width:none}
 .manifesto-panel.ink-on .ink-t{white-space:nowrap}
 .quill{width:clamp(64px,5.4vw,96px)}
+/* footer: newsletter block centred in its panel, links aligned with it */
+.footer .panel:not(.foot-base){display:flex;flex-direction:column;justify-content:center;padding-block:clamp(36px,4vw,56px)}
+.foot-news .msg:empty{display:none}
+.foot-news form{width:100%}
+@media (max-width:860px){
+  .footer .panel.links{justify-content:flex-start}
+  .footer .panel.links:nth-of-type(4){grid-column:1/-1}
+  .footer ul a{display:inline-block;line-height:1.5}
+}
