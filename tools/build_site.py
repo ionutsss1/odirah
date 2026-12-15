@@ -72,12 +72,6 @@ def page(path, title, description, body, current=None, has_hero=False, extra_end
     VERSION = asset_version()
     depth = path.count("/")
     base = "../" * depth
-    links = "".join(
-        f'<li><a href="{base}{href}"{" aria-current=\"page\"" if current == href else ""}>{label}</a></li>'
-        for href, label in NAV)
-    menu_links = "".join(f'<a href="{base}{h}" data-close-menu>{l}</a>' for h, l in
-                         [("collection.html", "The Archetypes: HER"), ("discovery-kit.html", "Discovery Kit"),
-                          ("shop.html", "Shop"), ("the-house.html", "The House")])
     doc = f"""<!doctype html>
 <html lang="en" data-base="{base}">
 <head>
@@ -89,7 +83,7 @@ def page(path, title, description, body, current=None, has_hero=False, extra_end
 <link rel="icon" href="{base}assets/brand/odirah-wordmark.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@400;500&family=Cormorant+SC:wght@500;600&family=Pinyon+Script&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@400;500&family=Cormorant+SC:wght@500;600&display=swap">
 <link rel="stylesheet" href="{base}assets/css/odirah.css?v={VERSION}">
 <script src="{base}assets/js/vendor/gsap.min.js" defer></script>
 <script src="{base}assets/js/vendor/ScrollTrigger.min.js" defer></script>
@@ -101,19 +95,20 @@ def page(path, title, description, body, current=None, has_hero=False, extra_end
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="wordmark" viewBox="{VB}"><path fill="currentColor" d="{WORDMARK}"/></symbol>
   <symbol id="arrow" viewBox="0 0 14 10"><path d="M0 5h12.5M8.5 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.2"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 22 12"><path d="M0 1.5h22M0 10.5h22" fill="none" stroke="currentColor" stroke-width="1.2"/></symbol>
+  <symbol id="i-search" viewBox="0 0 22 22"><circle cx="9.5" cy="9.5" r="7" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M14.6 14.6L21 21" fill="none" stroke="currentColor" stroke-width="1.2"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 20 22"><path d="M2.5 7h15l-1.2 14H3.7z M6.5 7V5.5a3.5 3.5 0 0 1 7 0V7" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></symbol>
 </svg>
 
 <header class="site-header" id="top">
   <div class="nav">
     <div class="nav-start">
-      <button class="menu-btn" type="button" aria-controls="menu" aria-expanded="false" data-open-menu>Menu</button>
-      <ul class="nav-links">{links}</ul>
+      <button class="menu-btn" type="button" aria-controls="menu" aria-expanded="false" data-open-menu><svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg><span>Menu</span></button>
     </div>
     <a class="logo" href="{base}index.html" aria-label="ODIRAH, home"><svg viewBox="{VB}" aria-hidden="true"><use href="#wordmark"/></svg></a>
     <div class="nav-end">
-      <a class="hide-m" href="{base}shop.html">Search</a>
-      <a class="hide-m" href="#account" data-soon="Accounts arrive with the Shopify build.">Account</a>
-      <button type="button" data-open-bag aria-controls="bag">Bag (<span data-count>0</span>)</button>
+      <a class="ico-btn" href="{base}shop.html" aria-label="Search"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg></a>
+      <button type="button" class="ico-btn" data-open-bag aria-controls="bag" aria-label="Bag"><svg class="ico" aria-hidden="true"><use href="#i-bag"/></svg><span class="count" data-count>0</span></button>
     </div>
   </div>
 </header>
@@ -121,10 +116,14 @@ def page(path, title, description, body, current=None, has_hero=False, extra_end
 <div class="menu" id="menu" aria-label="Menu" role="dialog" aria-modal="true">
   <div class="menu-top">
     <button type="button" class="label" data-close-menu>Close</button>
-    <span class="logo" style="width:108px"><svg viewBox="{VB}" aria-hidden="true"><use href="#wordmark"/></svg></span>
-    <button type="button" class="label" data-open-bag>Bag</button>
+    <a class="logo" href="{base}index.html" aria-label="ODIRAH, home" style="width:108px" data-close-menu><svg viewBox="{VB}" aria-hidden="true"><use href="#wordmark"/></svg></a>
+    <button type="button" class="ico-btn" data-open-bag aria-label="Bag"><svg class="ico" aria-hidden="true"><use href="#i-bag"/></svg><span class="count" data-count>0</span></button>
   </div>
-  <nav aria-label="Main">{menu_links}</nav>
+  <nav class="menu-nav" aria-label="Main">
+    <details open><summary>Collections</summary><div><a href="{base}collection.html" data-close-menu>The Archetypes: HER</a></div></details>
+    <details><summary>Shop</summary><div><a href="{base}shop.html" data-close-menu>All products</a><a href="{base}shop.html?filter=fragrance" data-close-menu>Fragrances</a><a href="{base}discovery-kit.html" data-close-menu>Discovery Kit</a></div></details>
+    <details><summary>The House</summary><div><a href="{base}the-house.html#philosophy" data-close-menu>Our philosophy</a><a href="{base}the-house.html#art-of-perfumery" data-close-menu>The art of perfumery</a><a href="{base}the-house.html#commitment" data-close-menu>Our commitment</a></div></details>
+  </nav>
   <div class="utility label"><a href="{base}shop.html">Search</a><a href="#account" data-soon="Accounts arrive with the Shopify build.">Account</a><a href="{base}contact.html">Contact</a></div>
 </div>
 
@@ -143,9 +142,9 @@ def page(path, title, description, body, current=None, has_hero=False, extra_end
     </form>
     <p class="msg" aria-live="polite" data-news-msg></p>
   </div>
-  <div class="panel links"><h3>Shop</h3><ul><li><a href="{base}shop.html">All fragrances</a></li><li><a href="{base}collection.html">The Archetypes: HER</a></li><li><a href="{base}discovery-kit.html">Discovery Kit</a></li></ul></div>
-  <div class="panel links"><h3>House</h3><ul><li><a href="{base}the-house.html">The House</a></li><li><a href="{base}the-house.html#manifesto">Manifesto</a></li><li><a href="{base}contact.html">Contact</a></li></ul></div>
-  <div class="panel links"><h3>Help</h3><ul><li><a href="{base}contact.html#help">Shipping &amp; returns</a></li><li><a href="{base}contact.html#help">FAQ</a></li><li><a href="{base}contact.html#legal">Legal</a></li></ul></div>
+  <div class="panel links"><h3>Shop</h3><ul><li><a href="{base}shop.html">All products</a></li><li><a href="{base}shop.html?filter=fragrance">Fragrances</a></li><li><a href="{base}discovery-kit.html">Discovery Kit</a></li><li><a href="{base}collection.html">The Archetypes: HER</a></li></ul></div>
+  <div class="panel links"><h3>The House</h3><ul><li><a href="{base}the-house.html#philosophy">Our philosophy</a></li><li><a href="{base}the-house.html#art-of-perfumery">The art of perfumery</a></li><li><a href="{base}the-house.html#commitment">Our commitment</a></li><li><a href="{base}the-house.html#manifesto">Manifesto</a></li></ul></div>
+  <div class="panel links"><h3>Help</h3><ul><li><a href="{base}contact.html#help">Shipping &amp; returns</a></li><li><a href="{base}contact.html#help">FAQ</a></li><li><a href="{base}contact.html#legal">Legal</a></li><li><a href="{base}contact.html">Contact</a></li></ul></div>
   <div class="panel foot-base"><span>© 2026 ODIRAH. All rights reserved.</span><span>Concept preview. Prices, vial size and fragrance copy to be confirmed.</span></div>
 </footer>
 
@@ -160,6 +159,23 @@ def page(path, title, description, body, current=None, has_hero=False, extra_end
     <p class="note" data-checkout-msg aria-live="polite"></p>
   </footer>
 </aside>
+<div class="offer" id="offer" role="dialog" aria-modal="true" aria-labelledby="offer-title" data-offer-box>
+  <div class="offer-card">
+    <figure class="offer-img"><img src="{base}assets/img/copper-veil-1000.webp" width="1000" height="500" loading="lazy" decoding="async" alt=""></figure>
+    <div class="offer-body">
+      <button type="button" class="offer-x" data-offer-close aria-label="Close">&times;</button>
+      <h2 id="offer-title">10% off your first order</h2>
+      <p>Join the letters from the house and receive 10% off your first ODIRAH order.</p>
+      <form data-offer novalidate>
+        <label for="offer-email" class="sr">Email address</label>
+        <input id="offer-email" name="email" type="email" placeholder="Email address" autocomplete="email" required>
+        <button type="submit" class="btn btn--dark">Claim 10%</button>
+      </form>
+      <p class="msg" aria-live="polite" data-offer-msg></p>
+      <button type="button" class="offer-skip" data-offer-close>No, thank you</button>
+    </div>
+  </div>
+</div>
 {extra_end}
 </body>
 </html>
@@ -217,113 +233,188 @@ def build_home():
          main, has_hero=True)
 
 
+NOTES = [("top", "Top notes", "botanical-top"), ("heart", "Heart notes", "botanical-heart"), ("base", "Base notes", "botanical-base")]
+
+
+def notes_list(cls="notes"):
+    return f'<ul class="{cls}">' + "".join(
+        f'<li><img src="{{B}}assets/illustrations/{f}.svg" width="120" height="120" loading="lazy" decoding="async" alt=""><div><h3>{t}</h3><p>To be announced with the launch.</p></div></li>'
+        for _, t, f in NOTES) + '</ul>'
+
+
+COLLECTION_INTRO = [
+    "Throughout history, the feminine has found expression through recurring figures in mythology, literature and art. Beyond their symbolic forms lie universal qualities that transcend generations and cultures, continuing to resonate within the contemporary woman.",
+    "Every woman carries within her a spectrum of feminine energies. The innocence that precedes experience, the tenderness that seeks connection, the intensity of desire, the spirit that longs for distant horizons, the dignity of quiet power and the wisdom that restores what life has altered.",
+    "These energies are neither fixed nor mutually exclusive. They coexist, evolve and reveal themselves throughout the passage of life, reflecting the multifaceted nature of femininity.",
+    "It is from this understanding that The Archetypes: HER was born. Through the art of perfumery, ODIRAH transmutes the energy of these timeless archetypes into scent.",
+    "Six fragrances, each giving sensory form to a distinct dimension of femininity.",
+]
+
+
 def build_collection():
-    idx = "".join(f'<li><a href="#{a["id"]}"><span class="label">{a["n"]}</span><span class="script">{e(a["name"])}</span>'
-                  f'<span class="label">{a["arch"]}</span></a></li>' for a in ARCH)
+    t = COLLECTION_INTRO
+    portals = "".join(f"""<a class="panel portal" href="{{B}}archetypes/{a['id']}.html">
+      <span class="portal-img">{img("{B}", a["id"], "Painting for " + a["arch"] + ": " + a["world"], "(max-width:860px) 50vw, 33vw")}</span>
+      <span class="portal-txt"><span class="portal-name">{e(a['name'])}</span><span class="label">{a['n']} · {a['arch']}</span></span>
+    </a>""" for a in ARCH)
     body = f"""
   <section class="mosaic split rev" aria-labelledby="col-title">
-    <div class="panel text-panel">
-      <div>
-        <h1 id="col-title" style="font-size:clamp(2.8rem,1.8rem + 3.4vw,5rem)">The Archetypes: HER</h1>
-        <p style="margin-top:20px;max-width:26rem;color:var(--brown)">Six fragrances, six feminine archetypes. Each one gives voice to a different part of the inner world, so that several sides of you can coexist.</p>
-      </div>
-      <ul class="index-list">{idx}</ul>
+    <div class="panel text-panel prose-panel">
+      <h1 id="col-title">The Archetypes: HER</h1>
+      <p class="prose reveal">{e(t[0])}</p>
     </div>
     <figure class="panel media" style="margin:0">{wide("{B}", "six-mirrors", "A woman in white walks between six mirrors in a red rock desert, a different reflection in each.", lazy=False)}</figure>
   </section>
-"""
-    for i, a in enumerate(ARCH):
-        rev = i % 2 == 1
-        media = f'<figure class="panel media tall" style="margin:0">{wide("{B}", a["id"] + "-wide", "Painterly illustration for " + a["name"] + ": " + a["world"])}</figure>'
-        text = f"""<div class="panel text-panel" style="--tone:{a['tone']}">
-      <span class="label corner">{a['n']}</span>
+
+  <section class="mosaic split" aria-label="Feminine energies">
+    <figure class="panel media" style="margin:0">{wide("{B}", "col-mirror", "A woman in cream lace at a dressing table by candlelight, her reflection looking back at her from an old mirror.")}</figure>
+    <div class="panel text-panel prose-panel">
+      <p class="prose reveal">{e(t[1])}</p>
+      <p class="prose reveal">{e(t[2])}</p>
+    </div>
+  </section>
+
+  <section class="mosaic split rev" aria-label="The collection">
+    <div class="panel text-panel prose-panel">
+      <div class="reveal" style="display:grid;gap:18px">
+        <p class="prose">{e(t[3])}</p>
+        <p class="prose">{e(t[4])}</p>
+      </div>
       <div class="reveal">
-        <h2 class="script">{e(a['name'])}</h2>
-        <p class="arch-name label">{a['arch']}</p>
-        <p class="story">{a['story']}</p>
-        <p class="dense">{e(a['text'])}</p>
+        <p class="passages">Six passages into the same universe.</p>
+        <p class="passages-sub">Six expressions of one infinitely layered existence.</p>
       </div>
-      <div class="buy-row reveal">
-        <span class="meta">Eau de parfum · 100 ml</span>
-        <span class="acts"><button type="button" class="btn btn--dark" data-add="{a['id']}">Add to bag</button><a class="btn btn--line" href="{{B}}fragrances/{a['id']}.html">Discover{ARROW}</a></span>
-      </div>
-    </div>"""
-        body += f"""
-  <section class="mosaic split chapter{' rev' if rev else ''}" id="{a['id']}" aria-label="{e(a['name'])}, {a['arch']}" style="scroll-margin-top:90px">
-    {text + media if rev else media + text}
-  </section>"""
+    </div>
+    <figure class="panel media" style="margin:0">{wide("{B}", "col-passage", "A woman in a long white gown walks alone through a corridor of carved sandstone arches glowing with amber light.")}</figure>
+  </section>
+
+  <section class="mosaic portals" aria-label="The six archetypes">{portals}</section>
+"""
     body += KIT_SPLIT.replace("{KIT_IMG}", wide("{B}", "kit-fan", "The six Discovery Kit vials laid out in a fan on sand-coloured linen."))
     page("collection.html", "The Archetypes: HER · ODIRAH",
          "Six fragrances, six feminine archetypes: The Maiden, The Lover, The Seductress, The Wanderer, The Queen and The Healer.",
          body, current="collection.html")
 
 
-def build_fragrance(a):
-    others = a["id"]
-    photo = ('<figure class="panel" style="margin:0">' + img("{B}", "bottle-on-stone", "The Stars & Whisper bottle: amber eau de parfum with a round stone stopper, resting on a rock in warm light.", "(max-width:960px) 50vw, 33vw", lazy=False) + '</figure>')
-    art = (f'<figure class="panel art pack-art" style="margin:0"><img src="{{B}}assets/img/bottles/{a["id"]}.webp" width="478" height="665" decoding="async" alt="The {e(a["name"])} bottle, its name in gold on the glass."></figure>')
-    illus = ('<figure class="panel" style="margin:0">' + img("{B}", "product-" + a["id"], "The " + a["name"] + " bottle, its name in gold on the glass, styled in its world: " + a["world"], "(max-width:960px) 50vw, 33vw", lazy=False) + '</figure>')
-    tex_name, tex_w, tex_h, tex_alt = [("terracotta-velvet-1600", 1000, 1500, "Terracotta"), ("copper-veil-1000", 1000, 500, "Copper Veil"), ("engraved-bronze-1000", 1000, 1250, "Engraved Bronze")][ARCH.index(a) % 3]
-    texture = ('<figure class="panel{wide}" style="margin:0"><img src="{B}assets/img/' + tex_name + '.webp" width="' + str(tex_w) + '" height="' + str(tex_h) + '" loading="lazy" decoding="async" alt="' + tex_alt + ', one of the ODIRAH textures."></figure>')
-    sleeve = ('<figure class="panel art" style="margin:0"><img src="{B}assets/img/packaging/sleeve-velvet-and-poise-print.webp" width="338" height="1140" loading="lazy" decoding="async" alt="The Velvet & Poise box sleeve, printed with the palace illustration and the ODIRAH wordmark."><figcaption class="label">The box</figcaption></figure>')
-    box = ('<figure class="panel" style="margin:0">' + img("{B}", "box-" + a["id"], "The " + a["name"] + " box beside its bottle on a sandstone plinth.", "(max-width:960px) 50vw, 33vw", w=1200, h=1490) + '</figure>')
-    tex = texture.replace("{wide}", "")
-    if a["id"] == "stars-and-whisper":
-        gallery = photo + illus + art + box
-    else:
-        gallery = art + illus + box + tex
+def build_archetype(a):
+    i = ARCH.index(a)
+    nx = ARCH[(i + 1) % len(ARCH)]
     body = f"""
-  <section class="mosaic pdp" aria-labelledby="p-title">
-    <div class="gallery">
-      {gallery}
-    </div>
-    <div class="panel buy-panel">
-      <span class="label corner">{a['n']}</span>
-      <div>
-        <h1 id="p-title">{e(a['name'])}</h1>
-        <p class="arch-name label">{a['arch']}</p>
-      </div>
-      <p class="story">{a['story']}</p>
-      <div>
-        <div class="price-row"><span>Eau de parfum · 100 ml</span><span class="price">Price on launch</span></div>
-      </div>
-      <button type="button" class="btn btn--dark" data-add="{a['id']}" data-main-add>Add to bag{ARROW}</button>
-      <a class="kit-link" href="{{B}}discovery-kit.html"><span>Not sure yet? Try all six in the Discovery Kit.</span>{ARROW}</a>
-      <div class="acc">
-        <details><summary>Olfactory notes</summary><p>Top, heart and base notes will be published with the launch.</p></details>
-        <details><summary>Ingredients</summary><p>The full ingredient list will be published with the launch.</p></details>
-        <details><summary>Delivery &amp; returns</summary><p>Delivery options and costs are shown at checkout. Unopened bottles can be returned; the full policy will be published with the launch.</p></details>
+  <section class="mosaic" aria-labelledby="a-title">
+    <div class="panel arch-hero">
+      {wide("{B}", "arch-" + a["id"], "Editorial photograph for " + a["arch"] + ".", lazy=False)}
+      <div class="arch-hero-copy">
+        <h1 id="a-title">{a['arch']}</h1>
+        <p class="arch-frag">{e(a['name'])}</p>
+        <p class="arch-intro">{e(a['story'])}</p>
       </div>
     </div>
+  </section>
+
+  <section class="mosaic split even rev" aria-labelledby="a-arch">
+    <div class="panel text-panel">
+      <h2 id="a-arch" class="sec-h">The Archetype</h2>
+      <p class="dense reveal" style="max-width:34rem">{e(a['text'])}</p>
+    </div>
+    <figure class="panel media" style="margin:0">{img("{B}", "product-" + a["id"], "The " + a["name"] + " bottle styled in its world: " + a["world"], "(max-width:860px) 100vw, 50vw")}</figure>
   </section>
 
   <section class="mosaic split" aria-labelledby="world-title">
-    <figure class="panel media" style="margin:0">{wide("{B}", a["id"] + "-wide", "Painterly illustration: " + a["world"])}</figure>
+    <figure class="panel media" style="margin:0">{wide("{B}", a["id"] + "-wide", "Painting for " + a["arch"] + ": " + a["world"])}</figure>
     <div class="panel story-panel">
       <h2 id="world-title" class="reveal">Her world</h2>
       <figure class="world-art reveal"><img src="{{B}}assets/illustrations/world-{a['id']}.svg" width="1792" height="2432" loading="lazy" decoding="async" alt="Line drawing of {e(a['name'])}’s world: {e(a['world'])}"></figure>
-      <p class="dense reveal">{e(a['text'])} {e(a['world'])}</p>
+      <p class="dense reveal">{e(a['world'])}</p>
     </div>
   </section>
 
-  <section class="mosaic three" aria-label="Olfactory profile">
-    <div class="panel"><span class="label corner">I</span><div><h3>Top</h3><p class="tba">Notes to be announced with the launch.</p></div></div>
-    <div class="panel"><span class="label corner">II</span><div><h3>Heart</h3><p class="tba">Notes to be announced with the launch.</p></div></div>
-    <div class="panel"><span class="label corner">III</span><div><h3>Base</h3><p class="tba">Notes to be announced with the launch.</p></div></div>
+  <section class="mosaic olf" aria-label="The fragrance">
+    <div class="panel olf-panel">
+      <h2 class="sec-h">The Olfactory Expression</h2>
+      <p class="olf-lede reveal">The feminine energy of {a['arch'].replace('The ', 'the ')}, transmuted into scent.</p>
+      <p class="tba reveal">The full fragrance narrative will be published with the launch.</p>
+    </div>
+    <div class="panel olf-panel">
+      <h2 class="sec-h">The Olfactory Composition</h2>
+      {notes_list()}
+    </div>
+  </section>
+
+  <section class="mosaic arch-end" aria-label="Shop and continue">
+    <div class="panel arch-buy">
+      <figure class="pack-art"><img src="{{B}}assets/img/bottles/{a['id']}.webp" width="478" height="665" loading="lazy" decoding="async" alt="The {e(a['name'])} bottle."></figure>
+      <div class="arch-buy-copy">
+        <h2>{e(a['name'])}</h2>
+        <div class="price-row"><span>Eau de parfum · 100 ml</span><span class="price">Price on launch</span></div>
+        <a class="btn btn--dark" href="{{B}}fragrances/{a['id']}.html">Shop the fragrance{ARROW}</a>
+      </div>
+    </div>
+    <a class="panel arch-next" href="{{B}}archetypes/{nx['id']}.html">
+      {img("{B}", nx["id"], "", "(max-width:860px) 100vw, 50vw")}
+      <span class="arch-next-copy"><span class="arch-next-h">Continue the journey</span><span class="arch-next-to">{nx['n']} · {nx['arch']}, {e(nx['name'])}{ARROW}</span></span>
+    </a>
+  </section>
+"""
+    page(f"archetypes/{a['id']}.html", f"{a['arch']} · {a['name']} · ODIRAH",
+         f"{a['arch']}: the archetype behind {a['name']}, from The Archetypes: HER by ODIRAH. {a['story']}",
+         body, current="collection.html")
+
+
+def build_fragrance(a):
+    def slide(inner, cls=""):
+        return f'<figure class="slide{cls}">{inner}</figure>'
+    pack = slide(f'<img src="{{B}}assets/img/bottles/{a["id"]}.webp" width="478" height="665" decoding="async" alt="The {e(a["name"])} bottle, its name in gold on the glass.">', " pack-art")
+    styled = slide(img("{B}", "product-" + a["id"], "The " + a["name"] + " bottle styled in its world: " + a["world"], "(max-width:960px) 100vw, 66vw"))
+    box = slide(img("{B}", "box-" + a["id"], "The " + a["name"] + " box beside its bottle on a sandstone plinth.", "(max-width:960px) 100vw, 66vw"))
+    detail = slide(img("{B}", "detail-" + a["id"], "Detail of the " + a["name"] + " bottle: the round stone stopper and gold collar.", "(max-width:960px) 100vw, 66vw"))
+    slides = [pack, styled, box, detail]
+    if a["id"] == "stars-and-whisper":
+        slides.insert(1, slide(img("{B}", "bottle-on-stone", "The Stars & Whisper bottle resting on a rock in warm light.", "(max-width:960px) 100vw, 66vw")))
+    dots = "".join(f'<button type="button" aria-label="Image {k + 1} of {len(slides)}"{" aria-current=\"true\"" if k == 0 else ""}></button>' for k in range(len(slides)))
+    body = f"""
+  <section class="mosaic pdp" aria-labelledby="p-title">
+    <div class="panel carousel" data-carousel aria-roledescription="carousel" aria-label="{e(a['name'])} images">
+      <div class="car-in">
+      <div class="track" data-track tabindex="0">{''.join(slides)}</div>
+      <button type="button" class="car-arrow prev" data-prev aria-label="Previous image"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+      <button type="button" class="car-arrow next" data-next aria-label="Next image"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+      <div class="dots" data-dots>{dots}</div>
+      </div>
+    </div>
+    <div class="panel buy-panel">
+      <div>
+        <h1 id="p-title"><span class="h-coll">The Archetypes: HER</span><span class="h-name">{e(a['name'])}</span></h1>
+        <p class="arch-name label">{a['arch']}</p>
+      </div>
+      <div class="price-row"><span>Eau de parfum · 100 ml</span><span class="price">Price on launch</span></div>
+      <button type="button" class="btn btn--dark" data-add="{a['id']}" data-main-add>Add to bag{ARROW}</button>
+      <p class="story">{a['story']}</p>
+      <div class="olf-comp">
+        <h2>The Olfactory Composition</h2>
+        {notes_list("notes compact")}
+      </div>
+      <div class="acc">
+        <details><summary>Product details</summary><p>Product details will be added before launch.</p></details>
+        <details><summary>Ingredients</summary><p>The full ingredient list will be published with the launch.</p></details>
+        <details><summary>Delivery &amp; returns</summary><p>Delivery options and costs are shown at checkout. Unopened bottles can be returned; the full policy will be published with the launch.</p></details>
+      </div>
+      <a class="btn btn--line" href="{{B}}archetypes/{a['id']}.html">Discover the archetype{ARROW}</a>
+      <a class="kit-link" href="{{B}}discovery-kit.html"><span>Not sure yet? Try all six in the Discovery Kit.</span>{ARROW}</a>
+    </div>
   </section>
 
   <section class="mosaic" aria-labelledby="others-title">
     <div class="panel title-panel" style="min-height:0">
-      <h2 id="others-title" style="font-size:clamp(2rem,1.5rem + 1.8vw,3.2rem)">The other archetypes</h2>
+      <h2 id="others-title" style="font-size:clamp(2rem,1.5rem + 1.8vw,3.2rem)">Explore the collection</h2>
       <p>Each archetype is a different part of the same inner world. Compare them, or meet all six in the Discovery Kit.</p>
     </div>
   </section>
-  <section class="mosaic tiles five" aria-label="The other five fragrances" data-tiles data-exclude="{others}" data-sizes="(max-width:600px) 60vw, (max-width:1200px) 25vw, 14vw"></section>
+  <section class="mosaic tiles five" aria-label="The other five fragrances" data-tiles data-exclude="{a['id']}" data-sizes="(max-width:600px) 60vw, (max-width:1200px) 25vw, 14vw"></section>
 """
     sticky = f"""<div class="sticky-buy" data-sticky-buy aria-hidden="false"><span class="script">{e(a['name'])}</span><button type="button" class="btn btn--dark" data-add="{a['id']}">Add to bag</button></div>"""
     page(f"fragrances/{a['id']}.html", f"{a['name']} · {a['arch']} · ODIRAH",
          f"{a['name']}, {a['arch']}. Eau de parfum, 100 ml, from The Archetypes: HER by ODIRAH. {a['story']}",
-         body, current="collection.html", extra_end=sticky)
+         body, current="shop.html", extra_end=sticky)
 
 
 def build_kit():
@@ -408,6 +499,23 @@ def build_shop():
          body, current="shop.html")
 
 
+PHILOSOPHY = [
+    "ODIRAH was born from a fascination with the invisible architecture of human nature — the intricate interplay of memory, instinct, desire, time and circumstance that shapes the essence of who we are.",
+    "Drawing upon psychology and the expressive power of art, ODIRAH explores the complexity of human identity through perfumery, giving sensory form to that which cannot always be articulated.",
+    "Each creation is an olfactory expression of an inner world, a composition that transcends the purely aesthetic to evoke emotion, awaken memory and inspire a deeper sense of recognition.",
+    "Here, fragrance becomes more than an expression of individuality. It becomes an intimate encounter with the self.",
+]
+STORY = [
+    "ODIRAH traces its origins to our founder’s enduring fascination with the human psyche and the subtle divide between who we are and how we are perceived.",
+    "Among the most profound of human desires is the desire to be seen. Beyond the need for recognition lies something far more intimate: the longing to be understood in the depth of our being, to know that our existence has mattered and that we have not passed through life unnoticed.",
+    "Yet there is an invisible dimension to every individual, an essence that is not always apparent at first glance. While some possess the sensitivity to perceive it intuitively, others may never look beyond what is immediately visible.",
+    "In our desire to be understood, we often find ourselves performing for those who witness our lives. Yet the entirety of who we are cannot always be conveyed through words or appearances.",
+    "It was from this reflection that the idea of ODIRAH emerged: the desire to create a medium through which the invisible self could manifest without the necessity of performance.",
+    "Perfumery became its language. Invisible by nature yet profoundly perceptible, fragrance possesses the ability to communicate what words may never fully reveal.",
+    "ODIRAH was conceived to give presence to the unseen, allowing the essence of an individual to be felt before a single word is spoken.",
+]
+
+
 def build_house():
     lines = ["To the invisible self.",
              "To the many layers of the human experience, shaped by memory, instinct, desire, time and circumstance.",
@@ -421,22 +529,23 @@ def build_house():
              "ODIRAH exists as a house for those worlds.",
              "Each fragrance is not a character to become, but a passage into a world already within you."]
     lines_html = "".join(f'<span class="ink"><span class="ink-t">{e(l)}</span></span>' for l in lines)
+    phil = "".join(f'<p>{e(t)}</p>' for t in PHILOSOPHY)
+    story = "".join(f'<p>{e(t)}</p>' for t in STORY)
     body = f"""
-  <section class="mosaic split" aria-labelledby="house-title">
+  <section class="mosaic split" id="philosophy" aria-labelledby="house-title" style="scroll-margin-top:84px">
     <figure class="panel media tall" style="margin:0">{wide("{B}", "mirror-wide", "A woman in white stands before a tall mirror in a red rock desert, her reflection looking back.", lazy=False)}</figure>
-    <div class="panel text-panel">
-      <h1 id="house-title" style="font-size:clamp(2.8rem,1.8rem + 3.4vw,5rem)">A mirror of the self</h1>
-      <div class="reveal" style="display:grid;gap:22px">
-        <p style="font-style:italic;font-size:clamp(1.3rem,1.1rem + .8vw,1.8rem);line-height:1.35">To create a fragrance collection that transcends trends and becomes a mirror of the self.</p>
-        <p class="dense">ODIRAH is an artistic exploration of the human inner world: memory, intimacy, desire and mystery, translated into scent. Fragrance here is not an accessory. It is a way to explore the worlds within us.</p>
-      </div>
+    <div class="panel text-panel prose-panel">
+      <h1 id="house-title">A House of Inner Architecture</h1>
+      <div class="prose-stack reveal">{phil}</div>
     </div>
   </section>
 
-  <section class="mosaic three" aria-label="What ODIRAH stands for">
-    <div class="panel"><span class="label corner">1</span><div><h3>Mirror of the soul</h3><p>Our fragrances give expression to feelings and experiences that are deeply personal.</p></div></div>
-    <div class="panel"><span class="label corner">2</span><div><h3>Inner archetypes</h3><p>Each scent explores a different part of our inner world, allowing several sides of ourselves to coexist.</p></div></div>
-    <div class="panel"><span class="label corner">3</span><div><h3>Self-discovery</h3><p>Choosing a fragrance becomes a moment of recognition: finding something of yourself in a scent.</p></div></div>
+  <section class="mosaic split rev story-split" aria-labelledby="story-title">
+    <div class="panel text-panel prose-panel">
+      <h2 id="story-title" class="sec-h">Our story</h2>
+      <div class="prose-cols reveal">{story}</div>
+    </div>
+    <figure class="panel media" style="margin:0">{wide("{B}", "campaign-dune", "A woman in a long linen gown walks away across a dune at dusk, a silk scarf trailing in the wind.")}</figure>
   </section>
 
   <section class="mosaic" id="manifesto" aria-labelledby="man-title" style="scroll-margin-top:84px">
@@ -446,17 +555,31 @@ def build_house():
     </div>
   </section>
 
-  <section class="mosaic split" aria-label="Tagline">
-    <figure class="panel media" style="margin:0">{wide("{B}", "campaign-dune", "A woman in a long linen gown walks away across a dune at dusk, a silk scarf trailing in the wind.")}</figure>
-    <div class="panel tag-panel">
-      <p class="big reveal">Intimately you<sup>TM</sup></p>
-      <p class="sub reveal">“Intimately you” expresses the personal relationship between fragrance and identity: a promise to bring you closer to the many parts of yourself.</p>
-      <p class="reveal" style="margin-top:24px"><a class="btn btn--light" href="{{B}}collection.html">Meet the six archetypes{ARROW}</a></p>
+  <section class="mosaic split" id="art-of-perfumery" aria-labelledby="art-title" style="scroll-margin-top:84px">
+    <figure class="panel media" style="margin:0">{wide("{B}", "atelier", "A perfumer’s desk with small glass vials of amber essences, a pipette, blotters, iris root and vanilla pods in warm window light.")}</figure>
+    <div class="panel text-panel prose-panel">
+      <h2 id="art-title" class="sec-h">The Art of Perfumery</h2>
+      <div class="reveal" style="display:grid;gap:18px">
+        <p class="prose">How ODIRAH translates emotions, symbolism and artistic inspiration into fragrance.</p>
+        <p class="tba">The full text will be supplied by the house.</p>
+      </div>
     </div>
+  </section>
+
+  <section class="mosaic split rev" id="commitment" aria-labelledby="com-title" style="scroll-margin-top:84px">
+    <div class="panel text-panel prose-panel">
+      <h2 id="com-title" class="sec-h">Our Commitment</h2>
+      <div class="reveal" style="display:grid;gap:18px">
+        <p class="prose">The values, principles and ethics of the house, and its commitment to quality.</p>
+        <p class="tba">The full text will be supplied by the house.</p>
+      </div>
+      <p class="reveal"><a class="btn btn--dark" href="{{B}}collection.html">Discover the collection{ARROW}</a></p>
+    </div>
+    <figure class="panel media" style="margin:0">{wide("{B}", "botanicals", "Two hands holding rose petals and jasmine above linen scattered with sandalwood, vanilla pods and orris root.")}</figure>
   </section>
 """
     page("the-house.html", "The House · ODIRAH",
-         "ODIRAH is a house of fragrance: an artistic exploration of the human inner world. Our vision, positioning and manifesto.",
+         "ODIRAH, a house of inner architecture: our philosophy, our story, our manifesto, the art of perfumery and our commitment.",
          body, current="the-house.html")
 
 
@@ -509,6 +632,7 @@ if __name__ == "__main__":
     build_collection()
     for a in ARCH:
         build_fragrance(a)
+        build_archetype(a)
     build_kit()
     build_shop()
     build_house()
