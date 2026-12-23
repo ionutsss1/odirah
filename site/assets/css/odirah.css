@@ -674,3 +674,40 @@ main > .mosaic:first-child{padding-top:var(--gap)}
 @media (max-width:960px){.car-in{position:absolute;inset:0;height:auto}}
 .menu .menu-nav details a{display:block;padding:0;border:0;text-transform:none;letter-spacing:0;font-family:var(--f-serif);font-weight:400;font-size:1.25rem;line-height:1.3}
 .panel.carousel{overflow:clip}
+
+/* collection: intro text and portal captions centred */
+.centred{text-align:center;align-items:center}
+.centred .prose{margin-inline:auto;text-wrap:pretty}
+.portal-txt{flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center}
+
+/* shop: styled product photo, then name, size, price and add to bag; every product visible, no swipe row */
+.shop-title{min-height:0;align-items:center}
+.shop-title .chips{justify-self:end}
+.shop-list{grid-template-columns:repeat(3,minmax(0,1fr))}
+.shop-card{display:flex;flex-direction:column}
+.shop-img{display:block;overflow:hidden;height:clamp(260px,calc(100svh - 84px - 262px),720px)}
+.shop-img img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+.shop-card:hover .shop-img img{transform:scale(1.03)}
+.shop-body{display:flex;flex-direction:column;flex:1;padding:22px var(--pad) 26px}
+.shop-body h2{display:grid;gap:8px;font-size:clamp(1.6rem,1.3rem + .9vw,2.2rem)}
+.shop-body h2 a{text-decoration:none}
+.shop-body .h-coll{font-size:1rem;font-weight:400;letter-spacing:0;line-height:1.2;color:var(--brown)}
+.shop-arch{margin-top:6px;color:var(--brown)}
+.shop-meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:2px 16px;margin:12px 0 16px;font-variant-numeric:lining-nums}
+.shop-body .btn{width:100%;margin-top:auto}
+.shop-kit{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+.shop-kit .shop-img{height:max(480px,calc(100svh - 84px - var(--gap)))}
+.shop-kit .shop-body{justify-content:center}
+.shop-kit .btn{margin-top:0}
+@media (max-width:860px){
+  .shop-title .chips{justify-self:start}
+  .shop-list{grid-template-columns:1fr 1fr}
+  .shop-img{height:auto;aspect-ratio:4/5}
+  .shop-body{padding:16px 14px 18px}
+  .shop-body h2{font-size:1.45rem}
+  .shop-body .h-coll{font-size:.9rem}
+  .shop-body .btn{padding:0 8px}
+  .shop-kit{grid-template-columns:1fr}
+  .shop-kit .shop-img{height:auto;aspect-ratio:4/3}
+}
+.shop-card[hidden]{display:none}

@@ -259,7 +259,7 @@ def build_collection():
     </a>""" for a in ARCH)
     body = f"""
   <section class="mosaic split rev" aria-labelledby="col-title">
-    <div class="panel text-panel prose-panel">
+    <div class="panel text-panel prose-panel centred">
       <h1 id="col-title">The Archetypes: HER</h1>
       <p class="prose reveal">{e(t[0])}</p>
     </div>
@@ -268,14 +268,14 @@ def build_collection():
 
   <section class="mosaic split" aria-label="Feminine energies">
     <figure class="panel media" style="margin:0">{wide("{B}", "col-mirror", "A woman in cream lace at a dressing table by candlelight, her reflection looking back at her from an old mirror.")}</figure>
-    <div class="panel text-panel prose-panel">
+    <div class="panel text-panel prose-panel centred">
       <p class="prose reveal">{e(t[1])}</p>
       <p class="prose reveal">{e(t[2])}</p>
     </div>
   </section>
 
   <section class="mosaic split rev" aria-label="The collection">
-    <div class="panel text-panel prose-panel">
+    <div class="panel text-panel prose-panel centred">
       <div class="reveal" style="display:grid;gap:18px">
         <p class="prose">{e(t[3])}</p>
         <p class="prose">{e(t[4])}</p>
@@ -479,22 +479,37 @@ def build_kit():
 
 
 def build_shop():
+    cards = "".join(f"""<article class="panel shop-card" data-type="fragrance">
+      <a class="shop-img" href="{{B}}fragrances/{a['id']}.html" tabindex="-1" aria-hidden="true">{img("{B}", "product-" + a["id"], "", "(max-width:860px) 50vw, 33vw", lazy=k > 2)}</a>
+      <div class="shop-body">
+        <h2><span class="h-coll">The Archetypes: HER</span><a href="{{B}}fragrances/{a['id']}.html">{e(a['name'])}</a></h2>
+        <p class="shop-arch">{a['arch']}</p>
+        <p class="shop-meta"><span>100 ml</span><span>Price on launch</span></p>
+        <button type="button" class="btn btn--dark" data-add="{a['id']}" aria-label="Add {e(a['name'])} to bag">Add to bag</button>
+      </div>
+    </article>""" for k, a in enumerate(ARCH))
+    kit = f"""<article class="panel shop-card shop-kit" data-type="kit">
+      <a class="shop-img" href="{{B}}discovery-kit.html" tabindex="-1" aria-hidden="true">{wide("{B}", "kit-hand", "")}</a>
+      <div class="shop-body">
+        <h2><span class="h-coll">The Archetypes: HER</span><a href="{{B}}discovery-kit.html">Discovery Kit</a></h2>
+        <p class="shop-arch">All six archetypes, to meet before you choose a full size.</p>
+        <p class="shop-meta"><span>6 × 7 or 10 ml</span><span>Price on launch</span></p>
+        <button type="button" class="btn btn--dark" data-add="kit" aria-label="Add the Discovery Kit to bag">Add to bag</button>
+      </div>
+    </article>"""
     body = """
   <section class="mosaic" aria-labelledby="shop-title">
-    <div class="panel title-panel">
+    <div class="panel title-panel shop-title">
       <h1 id="shop-title">Shop</h1>
-      <div style="display:grid;gap:18px;justify-items:start">
-        <p>Every fragrance and the Discovery Kit, with sizes up front. Prices will be shown at launch.</p>
-        <div class="chips" role="group" aria-label="Filter products">
-          <button type="button" class="chip" data-filter="all" aria-pressed="true">All <span>7</span></button>
-          <button type="button" class="chip" data-filter="fragrance" aria-pressed="false">Fragrances <span>6</span></button>
-          <button type="button" class="chip" data-filter="kit" aria-pressed="false">Discovery Kit <span>1</span></button>
-        </div>
+      <div class="chips" role="group" aria-label="Filter products">
+        <button type="button" class="chip" data-filter="all" aria-pressed="true">All <span>7</span></button>
+        <button type="button" class="chip" data-filter="fragrance" aria-pressed="false">Fragrances <span>6</span></button>
+        <button type="button" class="chip" data-filter="kit" aria-pressed="false">Discovery Kit <span>1</span></button>
       </div>
     </div>
   </section>
-  <section class="mosaic tiles four" aria-label="All products" data-tiles data-with-kit data-sizes="(max-width:600px) 60vw, (max-width:1060px) 30vw, 16vw"></section>
-""" + KIT_SPLIT.replace("{KIT_IMG}", wide("{B}", "kit-hand", "A hand holding one Discovery Kit vial above the open box."))
+  <section class="mosaic shop-list" aria-label="All products">""" + cards + kit + """</section>
+"""
     page("shop.html", "Shop · ODIRAH", "Shop all six fragrances from The Archetypes: HER and the Discovery Kit.",
          body, current="shop.html")
 

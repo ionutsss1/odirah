@@ -53,7 +53,7 @@
   chips.forEach(function(c){c.addEventListener('click',function(){
     var f=c.getAttribute('data-filter');
     chips.forEach(function(x){x.setAttribute('aria-pressed',x===c);});
-    $$('.tile').forEach(function(t){t.hidden=!(f==='all'||t.getAttribute('data-type')===f);});
+    $$('.tile,.shop-card').forEach(function(t){t.hidden=!(f==='all'||t.getAttribute('data-type')===f);});
   });});
   if(wantFilter){var wc=$('[data-filter="'+wantFilter+'"]');if(wc)wc.click();}
 
@@ -237,7 +237,7 @@
       add(el.classList.contains('hero')?0:top-hh);
       if(el.querySelector('.ink-on')){if(z){add(z.start);add(z.end);}return;}
       if(h>avail+8){
-        var rows={};[].slice.call(el.querySelectorAll('.tile')).forEach(function(t){rows[Math.round(docTop(t))]=1;});
+        var rows={};[].slice.call(el.querySelectorAll('.tile,.shop-card:not([hidden])')).forEach(function(t){rows[Math.round(docTop(t))]=1;});
         var ys=Object.keys(rows).map(Number);
         if(ys.length>1){ys.forEach(function(y){add(y-hh);});}
         else{for(var y=top-hh+avail;y<top+h-vh;y+=avail)add(y);add(top+h-vh);}
