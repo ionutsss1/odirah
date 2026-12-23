@@ -32,7 +32,8 @@ ARCH = [
          story="Silver morning light on silk. The self before the world arrived.",
          text="Before the world asks anything of her, there is a quiet room, silver light and the soft weight of silk. Silk & Ashes holds the first breath of the day: the self that exists before any role begins, unhurried and entirely her own.",
          world="An oval mirror, ivory silk, white lilies and a strand of pearls, in the pale light of early morning.",
-         paint="A white swan on a still lake at first light, the sun laying a pale path across the water."),
+         paint="A white swan on a still lake at first light, the sun laying a pale path across the water.",
+         draw="A swan on a still lake, low hills and the sun above its path of light."),
     dict(id="skin-and-shadow", n="II", arch="The Lover", name="Skin & Shadow", tone="#E8DCD2",
          story="Warm skin, a shadow on the wall, the hour no one else sees.",
          text="The hour when the door is closed and the light is low. Skin & Shadow is warmth carried close to the body: the intimacy that needs no audience, the part of you that only one person knows.",
@@ -354,7 +355,7 @@ def build_archetype(a):
     <figure class="panel media" style="margin:0">{img("{B}", a["id"], "Painting for " + a["arch"] + ": " + a["paint"], "(max-width:860px) 100vw, 50vw", h=1385)}</figure>
     <div class="panel story-panel">
       <h2 id="world-title" class="reveal">Her world</h2>
-      <figure class="world-art reveal"><img src="{{B}}assets/illustrations/world-{a['id']}.svg" width="1792" height="2432" loading="lazy" decoding="async" alt="Line drawing of {e(a['name'])}’s world: {e(a['world'])}"></figure>
+      <figure class="world-art reveal"><img src="{{B}}assets/illustrations/world-{a['id']}.svg" width="1792" height="2432" loading="lazy" decoding="async" alt="Line drawing of {e(a['name'])}’s world: {e(a.get('draw', a['world']))}"></figure>
       <p class="dense reveal">{e(a['paint'])}</p>
     </div>
   </section>
@@ -396,7 +397,7 @@ def build_fragrance(a):
         return f'<figure class="slide{cls}">{inner}</figure>'
     pack = slide(f'<img src="{{B}}assets/img/bottles/{a["id"]}.webp" width="478" height="665" decoding="async" alt="The {e(a["name"])} bottle, its name in gold on the glass.">', " pack-art")
     styled = slide(img("{B}", "product-" + a["id"], "The " + a["name"] + " bottle styled in its world: " + a["world"], "(max-width:960px) 100vw, 66vw"))
-    box = slide(img("{B}", "box-" + a["id"], "The " + a["name"] + " box beside its bottle on a sandstone plinth.", "(max-width:960px) 100vw, 66vw"))
+    box = slide(img("{B}", "box-" + a["id"], "The " + a["name"] + " box, printed with its painting, beside the bottle on a sandstone slab.", "(max-width:960px) 100vw, 66vw"))
     detail = slide(img("{B}", "detail-" + a["id"], "Detail of the " + a["name"] + " bottle: the round stone stopper and gold collar.", "(max-width:960px) 100vw, 66vw"))
     slides = [pack, styled, box, detail]
     if a["id"] == "stars-and-whisper":
