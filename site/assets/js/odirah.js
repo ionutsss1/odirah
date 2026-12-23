@@ -19,35 +19,8 @@
   var PRODUCTS={kit:{name:'Discovery Kit',meta:'6 × 7/10 ml · all six',img:B+'assets/img/discovery-kit-800.webp',script:false}};
   ARCH.forEach(function(a){PRODUCTS[a.id]={name:a.name,meta:'100 ml · '+a.arch,img:B+'assets/img/'+a.id+'-640.webp',script:true};});
 
-  /* ---------- product tiles ---------- */
-  function tile(a,sizes,variant){
-    var media = '<a class="shot pack" href="'+B+'fragrances/'+a.id+'.html" aria-label="'+esc(a.name)+', '+a.arch+'"><img src="'+B+'assets/img/bottles/'+a.id+'.webp" width="478" height="665" loading="lazy" decoding="async" alt="The '+esc(a.name)+' bottle, its name in gold on the glass."></a>';
-    return '<article class="panel tile" data-type="fragrance">'+
-      media+'<div class="tile-body"><div class="tile-top"><span class="label">'+a.n+'</span></div>'+
-      '<div class="tile-name"><h3><a href="'+B+'fragrances/'+a.id+'.html" style="text-decoration:none">'+esc(a.name)+'</a></h3><span class="vol">100 ml</span></div>'+
-      '<p class="arch-name label">'+a.arch+'</p>'+
-      '<p class="story">'+a.story+'</p>'+
-      '<button type="button" class="add" data-add="'+a.id+'">Add to bag</button></div></article>';
-  }
-  function kitTile(){
-    return '<article class="panel tile span2 kit-card" data-type="kit">'+
-      '<a class="shot pack" href="'+B+'discovery-kit.html" aria-label="Discovery Kit"><img src="'+B+'assets/img/bottles/discovery-kit.webp" width="835" height="764" loading="lazy" decoding="async" alt="The Discovery Kit: an open box holding six vials."></a>'+
-      '<div class="tile-body"><div class="tile-top"><span class="label">I–VI</span></div>'+
-      '<div class="tile-name"><h3><a href="'+B+'discovery-kit.html" style="text-decoration:none;font-family:var(--f-serif);font-weight:500">Discovery Kit</a></h3><span class="vol">6 × 7/10 ml</span></div>'+
-      '<p class="arch-name label">All six archetypes</p>'+
-      '<p class="story">Meet all six before you choose a full size.</p>'+
-      '<button type="button" class="add" data-add="kit">Add to bag</button></div></article>';
-  }
   /* ---------- shop: filter from the URL (?filter=fragrance|kit) ---------- */
   var wantFilter=new URLSearchParams(location.search).get('filter');
-  $$('[data-tiles]').forEach(function(el){
-    var ex=el.getAttribute('data-exclude'), sizes=el.getAttribute('data-sizes');
-    var variant=el.getAttribute('data-variant');
-    var html=ARCH.filter(function(a){return a.id!==ex;}).map(function(a){return tile(a,sizes,variant);}).join('');
-    if(el.hasAttribute('data-with-kit')) html+=kitTile();
-    el.innerHTML=html;
-  });
-
   /* ---------- shop filters ---------- */
   var chips=$$('[data-filter]');
   chips.forEach(function(c){c.addEventListener('click',function(){

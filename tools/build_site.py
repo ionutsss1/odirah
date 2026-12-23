@@ -31,27 +31,33 @@ ARCH = [
     dict(id="silk-and-ashes", n="I", arch="The Maiden", name="Silk & Ashes", tone="#EDE5E1",
          story="Silver morning light on silk. The self before the world arrived.",
          text="Before the world asks anything of her, there is a quiet room, silver light and the soft weight of silk. Silk & Ashes holds the first breath of the day: the self that exists before any role begins, unhurried and entirely her own.",
-         world="An oval mirror, ivory silk, white lilies and a strand of pearls, in the pale light of early morning."),
+         world="An oval mirror, ivory silk, white lilies and a strand of pearls, in the pale light of early morning.",
+         paint="A white swan on a still lake at first light, the sun laying a pale path across the water."),
     dict(id="skin-and-shadow", n="II", arch="The Lover", name="Skin & Shadow", tone="#E8DCD2",
          story="Warm skin, a shadow on the wall, the hour no one else sees.",
          text="The hour when the door is closed and the light is low. Skin & Shadow is warmth carried close to the body: the intimacy that needs no audience, the part of you that only one person knows.",
-         world="Bronze satin, the shadow of leaves on a warm wall, and the low glow of late evening."),
+         world="Bronze satin, the shadow of leaves on a warm wall, and the low glow of late evening.",
+         paint="Bronze satin and dried blossom in low light, the shadow of a leafed branch on a warm wall."),
     dict(id="ember-and-desire", n="III", arch="The Seductress", name="Ember & Desire", tone="#EBD9D3",
          story="Velvet, ember and a mirror that keeps your secret.",
          text="A curtain drawn, a glow that does not go out. Ember & Desire is the part of you that knows its own pull and does not apologise for it: certain, warm and impossible to overlook.",
-         world="Red velvet, a gilded mirror, a ruby decanter and an iris, lit by the colour of embers."),
+         world="Red velvet, a gilded mirror, a ruby decanter and an iris, lit by the colour of embers.",
+         paint="Red velvet in a gilded mirror, a ruby decanter and a dark red iris in a glass vase."),
     dict(id="stars-and-whisper", n="IV", arch="The Wanderer", name="Stars & Whisper", tone="#E4E0E2",
          story="A tent of light under the open sky. Home is where you breathe.",
          text="A night in the open, a lantern, a horizon that keeps moving. Stars & Whisper is for the self that feels most at home while travelling, carrying a small light through very large spaces.",
-         world="A desert under the Milky Way, a crescent moon and a single tent glowing with lantern light."),
+         world="A desert under the Milky Way, a crescent moon and a single tent glowing with lantern light.",
+         paint="A lantern-lit tent and a camel among golden dunes, under the Milky Way and a crescent moon."),
     dict(id="velvet-and-poise", n="V", arch="The Queen", name="Velvet & Poise", tone="#E9E0DD",
          story="Stillness, gold, and a key she has always held.",
          text="Stillness as a form of power. Velvet & Poise carries the composure of someone who has always held the key and never needed to show it: unhurried, generous and entirely sure of her ground.",
-         world="A palace balcony over the river, purple velvet, a sealed scroll, a golden key and a white lily."),
+         world="A palace balcony over the river, purple velvet, a sealed scroll, a golden key and a white lily.",
+         paint="A palace terrace over the river, a purple velvet curtain, a sealed scroll and a white lily."),
     dict(id="rain-and-solace", n="VI", arch="The Healer", name="Rain & Solace", tone="#E5E4DA",
          story="Rain on old stone. The quiet that puts you back together.",
          text="Rain over old stone and a garden slowly taking back its ruins. Rain & Solace is the quiet that gathers you up and puts you back together, the part of you that tends to others and, at last, to herself.",
-         world="An overgrown archway after rain, moss, white wildflowers and clear water over old steps."),
+         world="An overgrown archway after rain, moss, white wildflowers and clear water over old steps.",
+         paint="A stream running through ivy-covered arches, an old piano, and a bowl of herbs on white linen."),
 ]
 
 NAV = [("collection.html", "Fragrances"), ("discovery-kit.html", "Discovery Kit"),
@@ -215,8 +221,8 @@ KIT_SPLIT = """
   </section>"""
 
 
-def shop_cards(eager=0):
-    """The six fragrance cards, shared by the shop and the homepage."""
+def shop_cards(eager=0, exclude=None):
+    """The fragrance cards, shared by the shop, the homepage and the product pages."""
     return "".join(f"""<article class="panel shop-card" data-type="fragrance">
       <a class="shop-img" href="{{B}}fragrances/{a['id']}.html" tabindex="-1" aria-hidden="true">{img("{B}", "product-" + a["id"], "", "(max-width:860px) 50vw, 33vw", lazy=k >= eager)}</a>
       <div class="shop-body">
@@ -225,7 +231,18 @@ def shop_cards(eager=0):
         <p class="shop-meta"><span>100 ml</span><span>Price on launch</span></p>
         <button type="button" class="btn btn--dark" data-add="{a['id']}" aria-label="Add {e(a['name'])} to bag">Add to bag</button>
       </div>
-    </article>""" for k, a in enumerate(ARCH))
+    </article>""" for k, a in enumerate(ARCH) if a["id"] != exclude)
+
+
+KIT_CARD = f"""<article class="panel shop-card" data-type="kit">
+      <a class="shop-img" href="{{B}}discovery-kit.html" tabindex="-1" aria-hidden="true">{wide("{B}", "kit-hand", "").replace("(max-width:860px) 100vw, 66vw", "(max-width:860px) 100vw, 60vw")}</a>
+      <div class="shop-body">
+        <h2><span class="h-coll">The Archetypes: HER</span><a href="{{B}}discovery-kit.html">Discovery Kit</a></h2>
+        <p class="shop-arch">All six archetypes</p>
+        <p class="shop-meta"><span>6 × 7 or 10 ml</span><span>Price on launch</span></p>
+        <button type="button" class="btn btn--dark" data-add="kit" aria-label="Add the Discovery Kit to bag">Add to bag</button>
+      </div>
+    </article>"""
 
 
 def build_home():
@@ -333,12 +350,12 @@ def build_archetype(a):
     <figure class="panel media" style="margin:0">{img("{B}", "product-" + a["id"], "The " + a["name"] + " bottle styled in its world: " + a["world"], "(max-width:860px) 100vw, 50vw")}</figure>
   </section>
 
-  <section class="mosaic split" aria-labelledby="world-title">
-    <figure class="panel media" style="margin:0">{wide("{B}", a["id"] + "-wide", "Painting for " + a["arch"] + ": " + a["world"])}</figure>
+  <section class="mosaic split even painting" aria-labelledby="world-title">
+    <figure class="panel media" style="margin:0">{img("{B}", a["id"], "Painting for " + a["arch"] + ": " + a["paint"], "(max-width:860px) 100vw, 50vw", h=1385)}</figure>
     <div class="panel story-panel">
       <h2 id="world-title" class="reveal">Her world</h2>
       <figure class="world-art reveal"><img src="{{B}}assets/illustrations/world-{a['id']}.svg" width="1792" height="2432" loading="lazy" decoding="async" alt="Line drawing of {e(a['name'])}’s world: {e(a['world'])}"></figure>
-      <p class="dense reveal">{e(a['world'])}</p>
+      <p class="dense reveal">{e(a['paint'])}</p>
     </div>
   </section>
 
@@ -423,7 +440,7 @@ def build_fragrance(a):
       <p>Each archetype is a different part of the same inner world. Compare them, or meet all six in the Discovery Kit.</p>
     </div>
   </section>
-  <section class="mosaic tiles five" aria-label="The other five fragrances" data-tiles data-exclude="{a['id']}" data-sizes="(max-width:600px) 60vw, (max-width:1200px) 25vw, 14vw"></section>
+  <section class="mosaic shop-list" aria-label="The other five fragrances and the Discovery Kit">{shop_cards(exclude=a['id'])}{KIT_CARD}</section>
 """
     sticky = f"""<div class="sticky-buy" data-sticky-buy aria-hidden="false"><span class="script">{e(a['name'])}</span><button type="button" class="btn btn--dark" data-add="{a['id']}">Add to bag</button></div>"""
     page(f"fragrances/{a['id']}.html", f"{a['name']} · {a['arch']} · ODIRAH",
