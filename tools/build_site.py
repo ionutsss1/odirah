@@ -215,6 +215,19 @@ KIT_SPLIT = """
   </section>"""
 
 
+def shop_cards(eager=0):
+    """The six fragrance cards, shared by the shop and the homepage."""
+    return "".join(f"""<article class="panel shop-card" data-type="fragrance">
+      <a class="shop-img" href="{{B}}fragrances/{a['id']}.html" tabindex="-1" aria-hidden="true">{img("{B}", "product-" + a["id"], "", "(max-width:860px) 50vw, 33vw", lazy=k >= eager)}</a>
+      <div class="shop-body">
+        <h2><span class="h-coll">The Archetypes: HER</span><a href="{{B}}fragrances/{a['id']}.html">{e(a['name'])}</a></h2>
+        <p class="shop-arch">{a['arch']}</p>
+        <p class="shop-meta"><span>100 ml</span><span>Price on launch</span></p>
+        <button type="button" class="btn btn--dark" data-add="{a['id']}" aria-label="Add {e(a['name'])} to bag">Add to bag</button>
+      </div>
+    </article>""" for k, a in enumerate(ARCH))
+
+
 def build_home():
     main = (SRC / "home-main.html").read_text()
     main = main[len('<main id="main">'):-len("</main>")]
@@ -228,6 +241,7 @@ def build_home():
         '<button type="button" class="btn btn--light" data-add="kit">Add the kit to bag' + ARROW + '</button>',
         '<div style="display:flex;flex-wrap:wrap;gap:10px"><button type="button" class="btn btn--light" data-add="kit">Add the kit to bag'
         + ARROW + '</button><a class="btn" style="color:var(--blush)" href="{B}discovery-kit.html">View the kit</a></div>')
+    main = main.replace("{SHOP_CARDS}", shop_cards())
     page("index.html", "ODIRAH · Intimately you",
          "ODIRAH is a house of fragrance. The Archetypes: HER, six fragrances for the worlds within you.",
          main, has_hero=True)
@@ -479,15 +493,7 @@ def build_kit():
 
 
 def build_shop():
-    cards = "".join(f"""<article class="panel shop-card" data-type="fragrance">
-      <a class="shop-img" href="{{B}}fragrances/{a['id']}.html" tabindex="-1" aria-hidden="true">{img("{B}", "product-" + a["id"], "", "(max-width:860px) 50vw, 33vw", lazy=k > 2)}</a>
-      <div class="shop-body">
-        <h2><span class="h-coll">The Archetypes: HER</span><a href="{{B}}fragrances/{a['id']}.html">{e(a['name'])}</a></h2>
-        <p class="shop-arch">{a['arch']}</p>
-        <p class="shop-meta"><span>100 ml</span><span>Price on launch</span></p>
-        <button type="button" class="btn btn--dark" data-add="{a['id']}" aria-label="Add {e(a['name'])} to bag">Add to bag</button>
-      </div>
-    </article>""" for k, a in enumerate(ARCH))
+    cards = shop_cards(eager=3)
     kit = f"""<article class="panel shop-card shop-kit" data-type="kit">
       <a class="shop-img" href="{{B}}discovery-kit.html" tabindex="-1" aria-hidden="true">{wide("{B}", "kit-hand", "")}</a>
       <div class="shop-body">

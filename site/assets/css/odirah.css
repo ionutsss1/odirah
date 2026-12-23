@@ -711,3 +711,4 @@ main > .mosaic:first-child{padding-top:var(--gap)}
   .shop-kit .shop-img{height:auto;aspect-ratio:4/3}
 }
 .shop-card[hidden]{display:none}
+.hero + .shop-list{margin-top:var(--gap)}
